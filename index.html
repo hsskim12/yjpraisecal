@@ -3219,14 +3219,8 @@ function previewLink(box, input, label) {
   box.hidden = false;
 }
 
-// 링크 한 줄: [이름] [주소 칸] [▶] [🔍] + 아래 재생 자리
-function linkRow(label, input, opts = {}) {
-  const box = el('div', { class: 'partpreview', hidden: '' });
-  // 라벨과 칸을 이어 주려면 칸마다 고유 이름이 있어야 함 (집회 창처럼 이름 없이 만든 칸도 챙김)
-  if (!input.id) input.id = 'lr' + (linkRow.n = (linkRow.n || 0) + 1);
-  if (opts.wide) input.setAttribute('aria-label', label); // 라벨을 따로 두지 않는 줄
-  // ▶ 단추: 유튜브 링크가 있으면 썸네일로 보여 줌
-  const play = el('button', { type: 'button', class: 'iconbtn', title: `${label} 들어 보기`, 'aria-label': `${label} 들어 보기`, onclick: () => previewLink(box, input, label) }, '▶');
+// ▶ 단추: 칸에 유튜브 링크가 있으면 썸네일로 보여 줌
+function playThumb(play, input) {
   const thumb = () => {
     const yt = youtube(safeUrl(input.value));
     play.classList.toggle('thumb', !!yt);
@@ -3236,6 +3230,16 @@ function linkRow(label, input, opts = {}) {
   // 칸 값을 코드로 넣는 곳(창 열기·자동 채우기·검색 추가·다시 시도)이 여러 곳이라, 값이 바뀌면 여기서 한 번에 썸네일을 맞춤
   const v = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
   Object.defineProperty(input, 'value', { configurable: true, get() { return v.get.call(this); }, set(x) { v.set.call(this, x); thumb(); } });
+}
+// 링크 한 줄: [이름] [주소 칸] [▶] [🔍] + 아래 재생 자리
+function linkRow(label, input, opts = {}) {
+  const box = el('div', { class: 'partpreview', hidden: '' });
+  // 라벨과 칸을 이어 주려면 칸마다 고유 이름이 있어야 함 (집회 창처럼 이름 없이 만든 칸도 챙김)
+  if (!input.id) input.id = 'lr' + (linkRow.n = (linkRow.n || 0) + 1);
+  if (opts.wide) input.setAttribute('aria-label', label); // 라벨을 따로 두지 않는 줄
+  // ▶ 단추: 유튜브 링크가 있으면 썸네일로 보여 줌
+  const play = el('button', { type: 'button', class: 'iconbtn', title: `${label} 들어 보기`, 'aria-label': `${label} 들어 보기`, onclick: () => previewLink(box, input, label) }, '▶');
+  playThumb(play, input);
   return el('div', { class: 'partrow' + (opts.wide ? ' liverow' : '') },
     opts.wide ? null : el('label', { for: input.id }, opts.label2 || label),
     input,
@@ -3247,6 +3251,7 @@ $('dlg').addEventListener('close', closePartPreviews); // 창을 닫으면 소�
 $('refSearchBtn').onclick = () => openYtSearch(form.refs, { label: '참고연주 영상', append: true });
 $('liveSearch').onclick = () => openYtSearch(form.live, { label: '실황 영상' });
 $('livePlay').onclick = () => previewLink($('pv-live'), form.live, '실황');
+playThumb($('livePlay'), form.live);
 
 /* ===== 유튜브 검색 → [추가]로 링크 넣기 =====
    먼저 이 사이트의 Vercel 함수(api/ytsearch.js)로 빠르게 찾고, 안 되면 Apps Script 검색으로 대신함 */
