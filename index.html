@@ -411,6 +411,7 @@
   .eddate strong { font-size: 20px; line-height: 1.15; color: var(--navy); }
   .eddate small { font-size: 15px; line-height: 1.3; color: color-mix(in oklab, var(--muted), var(--ink) 35%); } /* 연한 남색 바탕에서도 4.5:1 넘게 */
   .eddate .kind { font-weight: 700; color: var(--navy); word-break: keep-all; }
+  .eddate { min-width: 0; } .eddate .kind.long { max-width: 100%; padding: 0 4px; box-sizing: border-box; font-size: 12px; line-height: 1.25; word-break: normal; overflow-wrap: anywhere; } /* 직접 적은 긴 구분은 칸 안에서 줄바꿈 (2026-12-13 사용자) */
   .eddate.special { background: var(--accent-soft); }            /* 특별집회 등 주일이 아닌 일정 */
   .eddate.special strong, .eddate.special small { color: var(--accent-dark); }
   .edinfo { flex: 1; min-width: 0; }
@@ -2903,7 +2904,7 @@ function markSaved(id) {
   markSaved.t = setTimeout(() => document.querySelectorAll('.justsaved').forEach(x => x.classList.remove('justsaved')), 2500);
 }
 const dateBox = (date, type) => el('div', { class: 'eddate' + (type !== '주일 찬양' ? ' special' : '') },
-  el('strong', {}, md(date)), el('small', {}, `(${DOW[dowOf(date)]})`), el('small', { class: 'kind' }, typeLabel(type)));
+  el('strong', {}, md(date)), el('small', {}, `(${DOW[dowOf(date)]})`), el('small', { class: 'kind' + (typeLabel(type).length >= 5 ? ' long' : '') }, typeLabel(type)));
 const person = (label, name) => el('span', { class: name ? '' : 'missing' }, `${label} ${name || '없음'}`);
 const edInfo = (c, note) => el('div', { class: 'edinfo' },
   el('b', {}, c.title),
