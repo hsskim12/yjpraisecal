@@ -998,7 +998,7 @@
   .tbnav .btn { width: 44px; min-height: 44px; padding: 0; font-size: 18px; }
   .tbnav b { font-size: 17px; }
   .tbl { background: #fff; border-radius: 14px; padding: 4px 0; }
-  .tbrow { display: grid; grid-template-columns: 96px minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) 150px; gap: 8px; align-items: center; padding: 8px 14px; border-top: 1px solid var(--line); }
+  .tbrow { display: grid; grid-template-columns: 88px minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) 96px 44px; gap: 8px; align-items: center; padding: 8px 14px; border-top: 1px solid var(--line); }
   .tbrow.tbhead { border-top: 0; color: var(--muted); font-size: 14px; font-weight: 600; padding-block: 10px 4px; }
   .tbrow.dirty { background: #fffdf0; }
   #ytAddRows { display: grid; gap: 12px; margin: 12px 0; }
@@ -1022,22 +1022,48 @@
   .tbvid.auto { background: var(--warn-bg); box-shadow: inset 0 0 0 1px var(--warn-line); color: #7a4b00; font-weight: 700; }
   #edTable .hint { margin: 10px 2px 0; }
   .tbbar { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 12px -4px 0; padding: 12px 16px; border-radius: 14px 14px 0 0; background: var(--dark); color: #fff; }
-  .tbbar .tbwhat { color: #aab3c2; font-size: 14px; }
-  .tbbar .pushpick { margin-left: auto; display: flex; align-items: center; gap: 6px; color: #e6e9ee; }
-  .tbbar .btn { min-height: 44px; }
-  .tbbar #tbUndo { background: none; color: #fff; border-color: #46536a; }
+  .tbbar .btn { min-height: 44px; margin-left: auto; }
+  .tbact { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+  .tbsaved { display: block; color: var(--ok); font-size: 13px; font-weight: 700; white-space: nowrap; }
+  .tbmore { width: 44px; min-height: 44px; padding: 0; font-size: 18px; }
+  :is(.tbcond, .tbpian) { position: relative; }
+  .tbnames { display: none; position: absolute; top: calc(100% + 4px); left: 0; z-index: 4; flex-wrap: wrap; gap: 6px; width: max-content; max-width: 280px; padding: 8px; border-radius: 12px; background: #fff; box-shadow: 0 6px 20px rgb(0 0 0 / .14); }
+  :is(.tbcond, .tbpian):focus-within .tbnames { display: flex; } /* PC: 누른 칸 아래에 띄움 (줄 높이가 바뀌어 화면이 밀리지 않게) */
+  .tbname { min-height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 18px; background: #fff; font: inherit; font-size: 14px; color: var(--navy); cursor: pointer; }
+  .tbname[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; font-weight: 700; }
+  .tbfound > div { display: grid; gap: 10px; padding: 12px 14px 14px 118px; background: var(--surface-sunken); border-top: 1px solid var(--line); }
+  .tbfoundhead { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+  .tbfoundhead small { color: var(--muted); font-size: 13px; }
+  .tbfoundbtns { display: flex; gap: 8px; }
+  .tbfoundbtns .btn { min-height: 44px; }
+  .tbadd { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+  .tbadd :is(input, select) { min-height: 44px; padding: 0 8px; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-size: 15px; color: var(--navy); background: #fff; }
+  .tbnav .tbadd .btn { width: auto; padding: 0 14px; font-size: 15px; }
+  #tbMenu h2 { font-size: 15px; color: var(--muted); font-weight: 600; }
+  .tbmi { display: block; width: 100%; min-height: 52px; padding: 0 12px; border: 0; border-radius: 12px; background: none; text-align: left; font: inherit; font-size: 16px; font-weight: 700; color: var(--ink); cursor: pointer; }
+  .tbmi.danger { color: var(--danger); border-top: 1px solid var(--line); border-radius: 0; }
+  .tbmove { display: flex; gap: 8px; padding: 0 12px 8px; }
+  .tbmove input { flex: 1; min-height: 44px; padding: 0 8px; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-size: 16px; }
+  .tbclose { width: 100%; margin-top: 8px; min-height: 44px; }
+  dialog.sheet { width: min(420px, calc(100% - 24px)); }
+  @media (max-width: 720px) { dialog.sheet { margin: auto 0 0; width: 100%; max-width: 100%; border-radius: 18px 18px 0 0; } }
   /* 좁은 화면: 표 → 주마다 카드 (같은 칸·같은 기능) */
   @media (max-width: 720px) {
     .tbl { background: none; padding: 0; display: grid; gap: 12px; }
     .tbrow.tbhead { display: none; }
-    .tbrow { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "date vid" "title title" "cond pian"; background: #fff; border-radius: 14px; border-top: 0; padding: 14px; }
+    .tbrow { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "date act" "title title" "cond pian" "vid vid"; align-items: start; background: #fff; border-radius: 14px; border-top: 0; padding: 14px; }
     .tbrow.empty { background: transparent; box-shadow: inset 0 0 0 1px var(--line-strong); }
     .tbrow.dirty { box-shadow: inset 0 0 0 2px var(--warn-line); }
-    .tbdate { grid-area: date; display: flex; align-items: baseline; gap: 8px; } .tbtitle { grid-area: title; } .tbcond { grid-area: cond; } .tbpian { grid-area: pian; } .tbv { grid-area: vid; }
-    .tbrow.empty :is(.tbcond, .tbpian, .tbv) { display: none; }
-    .tbrow.empty { grid-template-areas: "date date" "title title"; }
+    .tbdate { grid-area: date; display: flex; align-items: baseline; gap: 8px; } .tbtitle { grid-area: title; } .tbcond { grid-area: cond; } .tbpian { grid-area: pian; } .tbv { grid-area: vid; } .tbact { grid-area: act; }
+    .tbrow.empty:not(:focus-within) :is(.tbcond, .tbpian, .tbv) { display: none; }
+    .tbrow.empty:not(:focus-within) { grid-template-areas: "date act" "title title"; }
+    .tbdate { align-self: center; }
+    .tbfound > div { padding: 14px; border: 0; border-radius: 14px; }
+    .tbnames { position: static; width: auto; max-width: none; margin-top: 6px; padding: 0; background: none; box-shadow: none; }
+    .tbrow:focus-within .tbnames { display: flex; }
+    .tbadd { margin-left: 0; flex-basis: 100%; }
+    .tbadd input { flex: 1; }
     .tbrow input { min-height: 48px; }
-    .tbbar .pushpick { margin-left: 0; flex-basis: 100%; }
     .tbbar .btn { flex: 1; }
     /* 수정 창: 휴대폰은 화면 가득, [취소][저장]은 아래 고정, 입력칸 48px·글자 16px(확대 방지) */
     #dlg { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; border-radius: 0; zoom: calc(1 / var(--z, 1)); }
@@ -1271,10 +1297,8 @@
       <p class="summary" id="edSearchSummary" hidden></p>
       <div id="edList"></div>
       <div class="tbbar" id="tbBar" hidden>
-        <b id="tbCount"></b><span class="tbwhat" id="tbWhat"></span>
-        <label class="pushpick"><input type="checkbox" id="tbPush"> 저장하면 알림 보내기</label>
-        <button type="button" class="btn" id="tbUndo">되돌리기</button>
-        <button type="button" class="btn primary" id="tbSave">저장</button>
+        <span id="tbCount"></span>
+        <button type="button" class="btn primary" id="tbNotify">알림 보내기</button>
       </div>
     </div>
   </div>
@@ -1533,6 +1557,14 @@
       <button type="submit" class="btn primary">저장</button>
     </div>
   </form>
+</dialog>
+
+<!-- 일정 편집 표의 줄 ⋯ 메뉴 (관리자) -->
+<dialog id="tbMenu" class="sheet" aria-labelledby="tbMenuTitle">
+  <div class="dlgbody">
+    <h2 id="tbMenuTitle"></h2>
+    <div id="tbMenuBody"></div>
+  </div>
 </dialog>
 
 <!-- 새 일정을 넣을 날에 같은 구분 일정이 있을 때 (관리자) -->
@@ -2945,124 +2977,254 @@ const withMonths = (items, rowOf) => items.flatMap((it, k) => {
 
 let edQuery = ''; // 편집 화면 검색어
 
-/* ===== 표 보기 (2026-11-06): 앞으로 8주를 한 줄씩 — 제목·지휘·반주를 바로 적고 [저장]으로 한 번에.
-   제목을 적고 칸을 나가면 파트 영상을 찾아 둠(전에 부른 곡이면 그때 링크). 영상 칸을 누르면 수정 창 */
+/* ===== 표 보기 (2026-11-06, 2026-12-13 자동 저장): 앞으로 8주를 한 줄씩 — 칸에 적고 줄 밖으로 나가거나 Enter를 누르면 그 줄만 저장(알림 없음).
+   제목을 적으면 파트 영상을 찾아 줄 아래에 미리 보기 → [모두 넣기]. 알림은 아래 막대 [알림 보내기]를 눌렀을 때만 */
 const EDVIEW_KEY = 'choir-edview';
 let edView = lsGet(EDVIEW_KEY) === 'list' ? 'list' : 'table';
 let tbOff = 0;                 // 8주 단위로 앞뒤 이동
-const tbEdits = new Map();     // 줄 key → { title, conductor, pianist, parts } (저장 전 고친 것)
+const tbEdits = new Map();     // 줄 key → { title, conductor, pianist } (아직 저장 안 한 칸)
+const tbSaved = new Set();     // 이번에 저장한 일정 id ('저장됨 ✓')
+const tbChanged = new Map();   // 알림을 아직 안 보낸 바뀐 곡 id → 날짜
+const tbExtra = new Map();     // 더 넣을 빈 줄 날짜 → 구분 (⋯ 같은 날 곡, [+ 다른 날])
+const tbFound = new Map();     // `날짜|제목` → 찾은 파트 영상 { busy, cands, pick, on, src }
+const tbAlias = new Map();     // 방금 저장한 새 줄 key → id (다시 그려도 초점 유지)
+const tbBusy = new Set();      // 서버에 저장 중인 일정 id (끝나기 전에 같은 줄을 또 저장하면 옛 base로 부딪힘)
 const tbKey = r => r.ev ? r.ev.id : 'd:' + r.date;
 function tbRows() {
   const start = dayKey(utc(nextSunday()) + tbOff * 56 * 864e5), end = dayKey(utc(start) + 55 * 864e5);
   const evs = pubEvents().filter(e => e.date >= start && e.date <= end), taken = new Set(evs.map(e => e.date));
   const rows = evs.map(ev => ({ date: ev.date, type: typeOf(ev), ev }));
-  for (let d = start; d <= end; d = dayKey(utc(d) + 7 * 864e5)) if (!taken.has(d)) rows.push({ date: d, type: '주일 찬양', ev: null });
+  for (let d = start; d <= end; d = dayKey(utc(d) + 7 * 864e5)) if (!taken.has(d)) rows.push({ date: d, type: tbExtra.get(d) || '주일 찬양', ev: null });
+  tbExtra.forEach((type, d) => { if (d >= start && d <= end && (taken.has(d) || dowOf(d) !== 0)) rows.push({ date: d, type, ev: null }); });
   return { start, end, rows: rows.sort((a, b) => a.date.localeCompare(b.date) || (a.ev ? 0 : 1) - (b.ev ? 0 : 1)) };
 }
 const tbVal = (r, k) => { const e = tbEdits.get(tbKey(r)); return e && k in e ? e[k] : (r.ev?.[k] || ''); };
-const tbParts = r => ({ ...(r.ev?.parts || {}), ...(tbEdits.get(tbKey(r))?.parts || {}) });
 function tbSet(r, k, v) {
-  const key = tbKey(r), e = { ...(tbEdits.get(key) || {}) };
-  if (k === 'parts') e.parts = v; else e[k] = v;
-  const same = ['title', 'conductor', 'pianist'].every(f => !(f in e) || e[f] === (r.ev?.[f] || '')) && !e.parts;
+  const key = tbKey(r), e = { ...(tbEdits.get(key) || {}), [k]: v };
+  const same = ['title', 'conductor', 'pianist'].every(f => !(f in e) || e[f] === (r.ev?.[f] || ''));
   same ? tbEdits.delete(key) : tbEdits.set(key, e);
 }
-function tbBarUpdate() {
-  $('tbBar').hidden = !tbEdits.size;
-  $('tbCount').textContent = `${tbEdits.size}줄 바뀜`;
-  $('tbWhat').textContent = tbRows().rows.filter(r => tbEdits.has(tbKey(r))).map(r => md(r.date)).join(' · ');
+function tbDirty(inp, key, f) {
+  inp.classList.toggle('dirty', !!tbEdits.get(key) && f in tbEdits.get(key));
+  inp.closest('.tbrow').classList.toggle('dirty', tbEdits.has(key));
 }
+function tbBarUpdate() {
+  $('tbBar').hidden = edView !== 'table' || !tbChanged.size;
+  $('tbCount').textContent = `${tbChanged.size}곡 바뀜 · 알림 안 보냄`;
+}
+const tbFoundKey = (date, title) => `${date}|${normTitle(title)}`;
+const tbFocus = key => $('edTable').querySelector(`input[data-tk="${CSS.escape(key)}"][data-f="title"]`)?.focus();
+// 지휘·반주 단추: 많이 나온 이름 4명
+const tbTopNames = k => Object.entries(events.reduce((m, e) => { const n = String(e[k] || '').trim(); if (n) m[n] = (m[n] || 0) + 1; return m; }, {}))
+  .sort((a, b) => b[1] - a[1]).slice(0, 4).map(x => x[0]);
+const keepFocus = e => e.preventDefault(); // 누를 때 칸의 초점을 뺏지 않음 (줄 밖으로 나간 것으로 쳐서 먼저 저장되지 않게)
 function renderTable() {
   const { start, end, rows } = tbRows();
   fillNameLists();
-  const a = document.activeElement, keep = a?.dataset?.tk && [a.dataset.tk, a.dataset.f, a.selectionStart];
+  const a = document.activeElement, keep = a?.dataset?.tk && [tbAlias.get(a.dataset.tk) || a.dataset.tk, a.dataset.f, a.selectionStart];
+  tbAlias.clear();
   const head = el('div', { class: 'tbnav' },
     el('button', { type: 'button', class: 'btn', 'aria-label': '앞 8주', onclick: () => { tbOff--; renderTable(); } }, '‹'),
     el('b', {}, `${fmtDate(start)} – ${fmtDate(end)}`),
     el('button', { type: 'button', class: 'btn', 'aria-label': '다음 8주', onclick: () => { tbOff++; renderTable(); } }, '›'),
-    tbOff !== 0 && el('button', { type: 'button', class: 'linkbtn', onclick: () => { tbOff = 0; renderTable(); } }, '이번 주로'));
+    tbOff !== 0 && el('button', { type: 'button', class: 'linkbtn', onclick: () => { tbOff = 0; renderTable(); } }, '이번 주로'),
+    el('span', { class: 'tbadd' },
+      el('input', { type: 'date', id: 'tbAddDate', 'aria-label': '곡을 넣을 다른 날' }),
+      el('select', { id: 'tbAddType', 'aria-label': '다른 날 구분' }, ...TYPES.filter(t => t !== MEN).map(t => el('option', { value: t }, typeLabel(t)))),
+      el('button', { type: 'button', class: 'btn', id: 'tbAddGo', onclick: tbAddDay }, '+ 다른 날')));
   const input = (r, f, label, list) => {
     const key = tbKey(r), changed = tbEdits.get(key) && f in tbEdits.get(key);
     return el('input', { value: tbVal(r, f), maxlength: f === 'title' ? 100 : 30, list: list || null, 'data-tk': key, 'data-f': f,
       class: changed ? 'dirty' : null, placeholder: r.ev ? label : f === 'title' ? '제목을 적으면 일정이 생겨요' : label,
-      'aria-label': `${md(r.date)} ${label}`, autocomplete: 'off',
-      oninput: e => { tbSet(r, f, e.target.value); e.target.classList.toggle('dirty', !!tbEdits.get(key) && f in tbEdits.get(key)); e.target.closest('.tbrow').classList.toggle('dirty', tbEdits.has(key)); tbBarUpdate(); },
-      onchange: f === 'title' ? e => tbFind(r, e.target) : null });
+      'aria-label': `${md(r.date)} ${label}`, autocomplete: 'off', enterkeyhint: 'done',
+      oninput: e => { tbSet(r, f, e.target.value); tbDirty(e.target, key, f); },
+      onkeydown: e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); tbSaveRow(key, null, true); } },
+      onchange: f === 'title' ? e => tbFind(r, e.target.value) : null });
   };
-  const body = rows.map(r => {
-    const parts = tbParts(r), n = PARTS.filter(p => safeUrl(parts[p])).length, found = tbEdits.get(tbKey(r))?.parts;
-    const vid = el('button', { type: 'button', class: 'tbvid' + (found ? ' auto' : n ? ' on' : ''), 'data-vk': tbKey(r),
-      onclick: () => tbOpen(r) }, found ? `영상 ${Object.keys(found).length}개 찾음 · 확인 ›` : n ? `영상 ${n}/${PARTS.length} ›` : r.ev ? '영상 추가 ›' : '자세히 ›');
-    return el('div', { class: 'tbrow' + (r.ev ? '' : ' empty') + (tbEdits.has(tbKey(r)) ? ' dirty' : ''), role: 'row' },
-      el('div', { class: 'tbdate', role: 'cell' }, el('b', {}, md(r.date)), el('small', { class: r.type !== '주일 찬양' ? 'special' : null }, `${DOW[dowOf(r.date)]} · ${typeLabel(r.type)}${r.ev ? '' : ' · 빈 자리'}`)),
+  const names = (r, f) => el('div', { class: 'tbnames' }, ...tbTopNames(f).map(n => el('button', {
+    type: 'button', class: 'tbname', tabindex: '-1', 'aria-pressed': String(tbVal(r, f) === n), onpointerdown: keepFocus,
+    onclick: e => {
+      const i = e.target.closest('[role=cell]').querySelector('input');
+      i.value = n; tbSet(r, f, n); tbDirty(i, tbKey(r), f);
+      e.target.parentNode.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === e.target)));
+    } }, n)));
+  const body = rows.flatMap(r => {
+    const key = tbKey(r), n = PARTS.filter(p => safeUrl(r.ev?.parts?.[p])).length;
+    const vid = el('button', { type: 'button', class: 'tbvid' + (n ? ' on' : ''), onpointerdown: keepFocus, onclick: () => tbOpen(r) },
+      n ? `영상 ${n}/${PARTS.length} ›` : r.ev ? '영상 추가 ›' : '자세히 ›');
+    const row = el('div', { class: 'tbrow' + (r.ev ? '' : ' empty') + (tbEdits.has(key) ? ' dirty' : ''), role: 'row', 'data-k': key,
+      onfocusout: () => setTimeout(() => { // 초점이 같은 줄 안에 있으면 저장하지 않음 (다시 그려진 줄도 key로 찾음)
+        const now = $('edTable').querySelector(`.tbrow[data-k="${CSS.escape(key)}"]`);
+        if (!now?.contains(document.activeElement)) tbSaveRow(key);
+      }) },
+      el('div', { class: 'tbdate', role: 'cell' }, el('b', {}, md(r.date)), el('small', { class: r.type !== '주일 찬양' ? 'special' : null }, `${DOW[dowOf(r.date)]} · ${typeLabel(r.type)}${r.ev ? '' : ' · 빈 자리'}`),
+        r.ev && tbSaved.has(r.ev.id) && el('span', { class: 'tbsaved' }, '저장됨 ✓')),
       el('div', { class: 'tbtitle', role: 'cell' }, input(r, 'title', '찬양 제목')),
-      el('div', { class: 'tbcond', role: 'cell' }, input(r, 'conductor', '지휘', 'conductorList')),
-      el('div', { class: 'tbpian', role: 'cell' }, input(r, 'pianist', '반주', 'pianistList')),
-      el('div', { class: 'tbv', role: 'cell' }, vid));
+      el('div', { class: 'tbcond', role: 'cell' }, input(r, 'conductor', '지휘', 'conductorList'), names(r, 'conductor')),
+      el('div', { class: 'tbpian', role: 'cell' }, input(r, 'pianist', '반주', 'pianistList'), names(r, 'pianist')),
+      el('div', { class: 'tbv', role: 'cell' }, vid),
+      el('div', { class: 'tbact', role: 'cell' },
+        r.ev && el('button', { type: 'button', class: 'btn tbmore', 'aria-label': `${md(r.date)} 더 보기 메뉴`, onpointerdown: keepFocus, onclick: () => tbMenuOpen(r) }, '⋯')));
+    const t = tbVal(r, 'title'), f = t && tbFound.get(tbFoundKey(r.date, t));
+    return f ? [row, tbFoundBox(r, f)] : [row];
   });
   $('edTable').replaceChildren(head,
     el('div', { class: 'tbl', role: 'table', 'aria-label': '앞으로 8주 일정' },
-      el('div', { class: 'tbrow tbhead', role: 'row' }, ...['날짜', '찬양 제목', '지휘', '반주', '영상'].map(t => el('div', { role: 'columnheader' }, t))),
+      el('div', { class: 'tbrow tbhead', role: 'row' }, ...['날짜', '찬양 제목', '지휘', '반주', '영상', ''].map(t => el('div', { role: 'columnheader' }, t))),
       ...body),
-    el('p', { class: 'hint' }, '노란 칸은 고쳤지만 아직 저장하지 않은 칸입니다. 제목을 적고 칸을 나가면 파트 영상을 찾아 둡니다 — [저장]하면 함께 들어가요.'));
+    el('p', { class: 'hint' }, '칸에 적고 다른 줄로 넘어가거나 Enter를 누르면 그 줄이 저장됩니다(알림은 안 감). 제목을 적으면 파트 영상을 찾아 줄 아래에 보여 줍니다.'));
   tbBarUpdate();
   if (keep) { const i = $('edTable').querySelector(`input[data-tk="${CSS.escape(keep[0])}"][data-f="${keep[1]}"]`); if (i) { i.focus(); try { i.setSelectionRange(keep[2], keep[2]); } catch {} } }
 }
-// 제목을 적고 나가면: 전에 부른 같은 곡의 링크 → 없으면 유튜브에서 파트 영상 찾기 (이미 링크가 있는 일정은 그대로)
-async function tbFind(r, inputEl) {
-  const title = inputEl.value.trim(), key = tbKey(r);
-  if (!title || isTbd({ title }) || PARTS.some(p => safeUrl(r.ev?.parts?.[p]))) return;
+// 찾은 파트 영상: 파트마다 썸네일·체크·[바꾸기] (유튜브 링크로 곡 넣기 창과 같은 모양) + [모두 넣기][나중에]
+function tbFoundBox(r, f) {
+  const title = tbVal(r, 'title'), k = tbFoundKey(r.date, title);
+  if (f.busy) return el('div', { class: 'tbfound', role: 'row' }, el('p', { class: 'hint', role: 'cell' }, `${md(r.date)} 「${title}」 파트 영상을 찾는 중…`));
+  const ps = PARTS.filter(p => f.cands[p]), on = ps.filter(p => f.on[p]);
+  return el('div', { class: 'tbfound', role: 'row', onpointerdown: e => { if (e.target.closest('button')) keepFocus(e); } },
+    el('div', { role: 'cell' },
+      el('p', { class: 'tbfoundhead' }, el('b', {}, `${md(r.date)} 「${title}」 파트 영상 ${ps.length}개 찾음`), el('small', {}, f.src)),
+      ...ps.map(p => {
+        const list = f.cands[p], c = list[f.pick[p]];
+        return el('div', { class: 'ytpart' + (f.on[p] ? '' : ' off'), 'data-p': p },
+          el('input', { type: 'checkbox', checked: f.on[p], 'aria-label': `${p} 영상 넣기`, onchange: e => { f.on[p] = e.target.checked; renderTable(); } }),
+          el('img', { src: `https://i.ytimg.com/vi/${c.id}/mqdefault.jpg`, alt: '', loading: 'lazy' }),
+          el('span', {}, el('b', {}, p === '전체' ? '듣기' : p), el('small', {}, c.label)),
+          list.length > 1 ? el('button', { type: 'button', class: 'btn ytswap', onclick: () => { f.pick[p] = (f.pick[p] + 1) % list.length; f.on[p] = true; renderTable(); } },
+            `바꾸기 ${f.pick[p] + 1}/${list.length}`) : el('span'));
+      }),
+      el('div', { class: 'tbfoundbtns' },
+        el('button', { type: 'button', class: 'btn primary', disabled: !on.length || null,
+          onclick: () => { tbFound.delete(k); tbSaveRow(tbKey(r), Object.fromEntries(on.map(p => [p, f.cands[p][f.pick[p]].url]))); } }, '모두 넣기'),
+        el('button', { type: 'button', class: 'btn', onclick: () => { tbFound.delete(k); renderTable(); } }, '나중에'))));
+}
+// 제목을 적고 나가면: 전에 부른 같은 곡의 링크 → 없으면 유튜브 후보 (이미 링크가 있는 일정은 그대로). 넣는 건 [모두 넣기]
+async function tbFind(r, raw) {
+  const title = raw.trim(), k = tbFoundKey(r.date, title);
+  if (!title || isTbd({ title }) || PARTS.some(p => safeUrl(r.ev?.parts?.[p])) || tbFound.has(k)) return;
+  const f = { busy: true, cands: {}, pick: {}, on: {}, src: '' };
+  tbFound.set(k, f);
   const src = events.filter(e => e.id !== r.ev?.id && normTitle(e.title) === normTitle(title) && PARTS.some(p => safeUrl(e.parts?.[p])))
     .sort((a, b) => b.date.localeCompare(a.date))[0];
-  let parts = {};
-  if (src) PARTS.forEach(p => { const u = safeUrl(src.parts?.[p]); if (u) parts[p] = u; });
-  else {
-    const box = Object.fromEntries(PARTS.map(p => [p, { value: '', classList: { add() {}, remove() {} } }]));
-    const btn = $('edTable').querySelector(`[data-vk="${CSS.escape(key)}"]`);
-    if (!btn) return;
-    await fillParts(title, p => box[p], btn, () => {}).catch(() => {});
-    PARTS.forEach(p => { if (box[p].value) parts[p] = box[p].value; });
+  if (src) {
+    PARTS.forEach(p => { const u = safeUrl(src.parts?.[p]); if (u && ytIdOf(u)) f.cands[p] = [{ url: u, id: ytIdOf(u), label: `${md(src.date)}에 부른 링크` }]; });
+    f.src = `${fmtDate(src.date)}에 부른 링크`;
+  } else {
+    renderTable();
+    const c = await ytCands(title, PARTS).catch(() => ({}));
+    PARTS.forEach(p => { if (c[p]?.length) f.cands[p] = c[p].slice(0, 5).map(x => ({ url: `https://youtu.be/${x.id}`, id: x.id, label: decodeHtml(x.title) })); });
+    f.src = '유튜브에서 찾음 — 틀린 파트는 [바꾸기]';
   }
-  if (normTitle(tbVal(r, 'title')) !== normTitle(title) || !Object.keys(parts).length) return; // 그사이 제목을 또 바꿨으면 버림
-  tbSet(r, 'parts', parts);
+  f.busy = false;
+  Object.keys(f.cands).forEach(p => { f.pick[p] = 0; f.on[p] = true; });
+  if (tbFound.get(k) !== f) return; // 그사이 [나중에]를 눌렀으면 버림
+  if (!Object.keys(f.cands).length) tbFound.delete(k);
   renderTable();
 }
-// 영상 칸: 그 줄을 수정 창으로 (고친 내용이 있으면 창으로 옮김)
+// 그 줄만 저장 (알림 없음). addParts: [모두 넣기]로 넣을 파트 영상. moveOn: Enter — 다음 줄 제목 칸으로
+function tbSaveRow(key, addParts, moveOn) {
+  const { rows } = tbRows(), k = rows.findIndex(x => tbKey(x) === key), r = rows[k], e = tbEdits.get(key);
+  if (!r || (!e && !addParts)) return;
+  const title = tbVal(r, 'title').trim();
+  if (!title) { if (r.ev) flash(`${md(r.date)}: 제목을 비울 수 없어요. 곡을 빼려면 ⋯ 메뉴의 [삭제]를 누르세요 (곡이 없으면 '미정').`, true); return; }
+  const prev = r.ev, id = prev?.id || newId();
+  if (tbBusy.has(id)) { queue.then(() => setTimeout(() => tbSaveRow(key, addParts))); return; } // 앞 저장이 끝나 새 base를 받은 뒤
+  const ev = { ...(prev ? eventBody(prev) : { date: r.date, type: r.type, parts: {}, scores: [], refs: [], note: '', live: '' }),
+    title, conductor: tbVal(r, 'conductor').trim(), pianist: tbVal(r, 'pianist').trim() };
+  if (addParts) ev.parts = { ...ev.parts, ...addParts };
+  const saved = { ...(prev || {}), ...ev, id }, next = moveOn && rows[k + 1] && tbKey(rows[k + 1]);
+  tbEdits.delete(key); tbSaved.add(id); tbChanged.set(id, r.date);
+  if (!prev) { tbExtra.delete(r.date); tbAlias.set(key, id); }
+  tbBusy.add(id);
+  mutate({ action: 'save', token, id, event: ev, ...(prev && { base: prev.updated }) },
+    () => { events = sorted([...events.filter(x => x.id !== id), saved]); },
+    `${md(r.date)} 「${title}」 저장했습니다 (알림 안 보냄).`,
+    { label: '되돌리기', run: () => tbUndo(id, prev) },
+    () => { edView = 'table'; tbSaved.delete(id); if (e) tbEdits.set(key, e); renderEditor(); });
+  queue.then(() => tbBusy.delete(id));
+  if (next) tbFocus(next);
+}
+// 되돌리기: 고친 줄은 이전 값을 다시 저장, 새로 만든 줄은 지움
+function tbUndo(id, prev) {
+  const cur = events.find(x => x.id === id);
+  tbSaved.delete(id); tbChanged.delete(id);
+  if (!prev) return cur && mutate({ action: 'delete', token, id, base: cur.updated }, () => { events = events.filter(x => x.id !== id); }, '되돌렸습니다.');
+  mutate({ action: 'save', token, id, event: eventBody(prev), base: cur?.updated },
+    () => { events = sorted([...events.filter(x => x.id !== id), prev]); }, '되돌렸습니다.');
+}
+// [알림 보내기]: 바뀐 곡 중 마지막 곡을 같은 내용으로 다시 저장하며 알림을 붙임 (서버는 저장할 때만 알림을 보냄)
+function tbNotify() {
+  const list = [...tbChanged.keys()].map(id => events.find(e => e.id === id)).filter(Boolean).sort((a, b) => a.date.localeCompare(b.date));
+  const keep = new Map(tbChanged), last = list.at(-1);
+  if (last && tbBusy.has(last.id)) { queue.then(() => setTimeout(tbNotify)); return; }
+  tbChanged.clear(); tbBarUpdate();
+  if (!last) return;
+  mutate({ action: 'save', token, id: last.id, event: eventBody(last), base: last.updated,
+    notify: { count: list.length, desc: list.length > 1 ? `${md(list[0].date)} 외 ${list.length - 1}곡` : `${md(last.date)} 「${last.title}」` } },
+    () => {}, `바뀐 ${list.length}곡:`, null,
+    () => { edView = 'table'; keep.forEach((d, id) => tbChanged.set(id, d)); renderEditor(); });
+}
+// 영상·자세히: 그 줄을 수정 창으로 (아직 저장 안 한 칸은 창으로 옮김)
 function tbOpen(r) {
   const e = tbEdits.get(tbKey(r));
-  if (e && !confirm('이 줄에서 고친 내용을 수정 창으로 옮겨 이어서 고칠까요?')) return;
   if (!r.ev && !e) return openForm(null, false, { date: r.date, type: r.type });
-  const merged = { ...(r.ev || { date: r.date, type: r.type, scores: [], refs: [], note: '', live: '' }),
-    title: tbVal(r, 'title'), conductor: tbVal(r, 'conductor'), pianist: tbVal(r, 'pianist'), parts: tbParts(r) };
+  const merged = { ...(r.ev || { date: r.date, type: r.type, parts: {}, scores: [], refs: [], note: '', live: '' }),
+    title: tbVal(r, 'title'), conductor: tbVal(r, 'conductor'), pianist: tbVal(r, 'pianist') };
   tbEdits.delete(tbKey(r));
-  tbBarUpdate();
   openForm(merged);
-  if (e?.parts) PARTS.forEach(p => { if (e.parts[p]) form['part-' + p].classList.add('autofilled'); });
-  partChips();
 }
-// [저장]: 줄마다 따로 보냄 — 다른 기기와 부딪힌 줄만 실패로 알리고 나머지는 저장 (실패한 줄은 [입력한 내용 다시 열기]로 되살림)
-function saveTable() {
-  const { rows } = tbRows(), list = rows.filter(r => tbEdits.has(tbKey(r)));
-  const bad = list.filter(r => !tbVal(r, 'title').trim());
-  if (bad.length) return flash(`${bad.map(r => md(r.date)).join(', ')}: 찬양 제목을 적어 주세요 (곡이 없으면 '미정').`, true);
-  const notify = $('tbPush').checked;
-  list.forEach((r, i) => {
-    const e = tbEdits.get(tbKey(r)), id = r.ev?.id || newId();
-    const ev = { ...(r.ev ? eventBody(r.ev) : { date: r.date, type: r.type, scores: [], refs: [], note: '', live: '' }),
-      title: tbVal(r, 'title').trim(), conductor: tbVal(r, 'conductor').trim(), pianist: tbVal(r, 'pianist').trim(), parts: tbParts(r) };
-    const saved = { ...(r.ev || {}), ...ev, id };
-    const last = i === list.length - 1;
-    mutate({ action: 'save', token, id, event: ev, ...(r.ev && { base: r.ev.updated }),
-      ...(notify && last && { notify: { count: list.length, desc: list.length > 1 ? `${md(list[0].date)} 외 ${list.length - 1}건` : changeDesc(r.ev, ev) } }) },
-      () => { events = sorted([...events.filter(x => x.id !== id), saved]); },
-      last ? `${list.length}줄을 저장했습니다.` : `${md(r.date)} 저장`, null,
-      () => { edView = 'table'; tbEdits.set(tbKey(r), e); renderEditor(); });
-  });
-  tbEdits.clear(); $('tbPush').checked = false;
-  renderEditor();
+// ⋯ 메뉴: 같은 날 곡 더 넣기·다른 날로 옮기기·한 주씩 밀기·자세히·삭제
+function tbMenuOpen(r) {
+  const ev = r.ev, d = $('tbMenu');
+  const act = (a, label, run, cls) => el('button', { type: 'button', class: 'tbmi' + (cls ? ' ' + cls : ''), 'data-act': a, onclick: () => { d.close(); run(); } }, label);
+  const moveRow = el('div', { class: 'tbmove', hidden: true },
+    el('input', { type: 'date', id: 'tbMoveDate', value: ev.date, 'aria-label': '옮길 날짜' }),
+    el('button', { type: 'button', class: 'btn primary', id: 'tbMoveGo', onclick: () => {
+      const to = $('tbMoveDate').value;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(to) || to === ev.date) return $('tbMoveDate').focus();
+      d.close(); tbMove(ev, to);
+    } }, '옮기기'));
+  $('tbMenuTitle').textContent = `${md(ev.date)} · ${ev.title}`;
+  $('tbMenuBody').replaceChildren(
+    act('same', '+ 같은 날 곡 더 넣기', () => { tbExtra.set(ev.date, typeOf(ev)); renderTable(); tbFocus('d:' + ev.date); }),
+    el('button', { type: 'button', class: 'tbmi', 'data-act': 'move', onclick: () => { moveRow.hidden = false; $('tbMoveDate').focus(); } }, '다른 날로 옮기기…'),
+    moveRow,
+    act('shift', '이 곡부터 한 주씩 밀기', () => tbShift(ev)),
+    act('detail', '자세히 (악보·참고·실황·메모)', () => tbOpen(r)),
+    act('del', '삭제', () => removeEvent(ev), 'danger'),
+    el('button', { type: 'button', class: 'btn tbclose', onclick: () => d.close() }, '닫기'));
+  d.showModal();
 }
-$('tbSave').onclick = saveTable;
-$('tbUndo').onclick = () => { if (confirm('고친 내용을 모두 되돌릴까요?')) { tbEdits.clear(); renderEditor(); } };
+function tbMove(ev, to) {
+  const saved = { ...ev, date: to };
+  tbSaved.add(ev.id); tbChanged.set(ev.id, to);
+  mutate({ action: 'save', token, id: ev.id, event: eventBody(saved), base: ev.updated },
+    () => { events = sorted([...events.filter(x => x.id !== ev.id), saved]); },
+    `「${ev.title}」을(를) ${md(to)}로 옮겼습니다.`, { label: '되돌리기', run: () => tbUndo(ev.id, ev) });
+}
+// 이 곡부터 같은 구분 곡을 빈 자리가 나올 때까지 한 칸씩 (주일은 한 주, 집회는 하루)
+function tbShift(ev) {
+  const moved = shiftChain(ev.date, typeOf(ev)), ids = new Set(moved.map(m => m.id)), before = events.filter(e => ids.has(e.id));
+  if (!confirm(`한 칸씩 밀까요?\n${moved.slice(0, 6).map(m => `· 「${m.title}」 ${md(before.find(b => b.id === m.id).date)} → ${md(m.date)}`).join('\n')}${moved.length > 6 ? `\n· 외 ${moved.length - 6}곡` : ''}`)) return;
+  moved.forEach(m => tbChanged.set(m.id, m.date));
+  mutate({ action: 'batch', token, saves: moved.map(m => ({ id: m.id, event: eventBody(m), base: m.updated })), deletes: [] },
+    () => { events = sorted([...events.filter(e => !ids.has(e.id)), ...moved]); },
+    `${moved.length}곡을 한 칸씩 밀었습니다.`,
+    { label: '되돌리기', run: () => {
+      const cur = Object.fromEntries(events.filter(e => ids.has(e.id)).map(e => [e.id, e.updated]));
+      mutate({ action: 'batch', token, saves: before.map(b => ({ id: b.id, event: eventBody(b), base: cur[b.id] })), deletes: [] },
+        () => { events = sorted([...events.filter(e => !ids.has(e.id)), ...before]); }, '되돌렸습니다.');
+    } });
+}
+// [+ 다른 날]: 그 날 빈 줄을 만들고 그 8주로 넘어가 제목 칸으로
+function tbAddDay() {
+  const d = $('tbAddDate').value;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || farYear(d)) return $('tbAddDate').focus();
+  tbExtra.set(d, $('tbAddType').value);
+  tbOff = Math.floor((utc(d) - utc(nextSunday())) / (56 * 864e5));
+  renderTable(); tbFocus('d:' + d);
+}
+$('tbNotify').onclick = tbNotify;
 document.querySelector('.edview').onclick = e => {
   const b = e.target.closest('button[data-v]');
   if (!b || b.dataset.v === edView) return;
@@ -3087,7 +3249,7 @@ function renderEditor() {
   $('edSearchClear').hidden = !edQuery;
   const tableView = edView === 'table';
   document.querySelectorAll('.edview button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === edView)));
-  $('edTable').hidden = !tableView; $('tbBar').hidden = !tableView || !tbEdits.size;
+  $('edTable').hidden = !tableView; $('tbBar').hidden = !tableView || !tbChanged.size;
   $('edList').hidden = $('edSearchSummary').hidden = tableView;
   document.querySelector('#edBody .searchrow').hidden = tableView;
   if (tableView) { $('pastBtn').hidden = $('reBar').hidden = $('dragTip').hidden = true; renderTable(); return; }
