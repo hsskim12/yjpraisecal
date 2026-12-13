@@ -803,6 +803,7 @@
   .mncal .mcal button { justify-self: center; width: 44px; border-radius: 50%; }
   .mcal .today { font-weight: 800; color: var(--ink); }
   .mcal .asm.past { opacity: .55; }
+  .mncal .mcal .asm:not(.past):not(.on) { background: #c9daf2; color: #173a6e; } /* 2026-12-13 사용자: 오늘이 아닌 다가오는 연습일은 조금 진한 파랑 */
   .mncap { margin: 8px 0 0; font-size: 16px; color: var(--navy); font-weight: 700; }
   .mncap:empty { display: none; }
   .mprow { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 44px; gap: 6px; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
@@ -951,7 +952,7 @@
   .tbnav .btn { width: 44px; min-height: 44px; padding: 0; font-size: 18px; }
   .tbnav b { font-size: 17px; }
   .tbl { background: #fff; border-radius: 14px; padding: 4px 0; }
-  .tbrow { display: grid; grid-template-columns: 88px minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) 96px 44px; gap: 8px; align-items: center; padding: 8px 14px; border-top: 1px solid var(--line); }
+  .tbrow { display: grid; grid-template-columns: 120px minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) 96px 44px; gap: 8px; align-items: center; padding: 8px 14px; border-top: 1px solid var(--line); }
   .tbrow.tbhead { border-top: 0; color: var(--muted); font-size: 14px; font-weight: 600; padding-block: 10px 4px; }
   .tbrow.dirty { background: #fffdf0; }
   #ytAddRows { display: grid; gap: 12px; margin: 12px 0; }
@@ -965,6 +966,7 @@
   .ytpart small { display: block; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .ytpart.off :is(img, span) { opacity: .45; }
   .ytswap { min-height: 40px; }
+  .tbrow.empty { text-align: left; color: inherit; background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 8px 14px; } /* 빈 화면용 .empty(가운데·점선 상자)가 표 줄에 섞이지 않게 */
   .tbrow.empty input { border-style: dashed; background: transparent; }
   .tbdate b { display: block; font-size: 16px; }
   .tbdate small { color: var(--red); font-size: 13px; min-width: 0; overflow-wrap: anywhere; } .tbdate small.special { color: var(--navy); }
@@ -1013,7 +1015,7 @@
     .tbl { background: none; padding: 0; display: grid; gap: 12px; }
     .tbrow.tbhead { display: none; }
     .tbrow { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "date act" "title title" "cond pian" "vid vid"; align-items: start; background: #fff; border-radius: 14px; border-top: 0; padding: 14px; }
-    .tbrow.empty { background: transparent; box-shadow: inset 0 0 0 1px var(--line-strong); }
+    .tbrow.empty { background: transparent; box-shadow: inset 0 0 0 1px var(--line-strong); border-top: 0; border-radius: 14px; padding: 14px; }
     .tbrow.dirty { box-shadow: inset 0 0 0 2px var(--warn-line); }
     .tbdate { grid-area: date; display: flex; align-items: baseline; gap: 8px; } .tbtitle { grid-area: title; } .tbcond { grid-area: cond; } .tbpian { grid-area: pian; } .tbv { grid-area: vid; } .tbact { grid-area: act; }
     .tbrow.empty:not(:focus-within) :is(.tbcond, .tbpian, .tbv) { display: none; }
@@ -1256,7 +1258,7 @@
 </main>
 
 <nav class="tabbar" id="tabBar" aria-label="메뉴">
-  <button type="button" data-tab="home">내 파트</button>
+  <button type="button" data-tab="home">파트연습</button>
   <button type="button" data-tab="all">전체 일정</button>
   <button type="button" data-tab="video">영상</button>
   <button type="button" data-tab="men">남성중창</button>
@@ -1353,6 +1355,9 @@
     </div>
     <label class="field">며칠 동안<select name="days" id="bulkDaysSel"></select></label>
     <p class="hint">첫날부터 하루씩 이어지는 집회 일정입니다. 고른 기간의 <b>모든 날이 저장</b>되고, 제목을 비워 둔 날은 <b>'미정'</b>으로 저장돼 나중에 채울 수 있습니다.</p>
+    <label class="field">유튜브 링크 한 번에 넣기 <span class="hint">(곡마다 한 줄 · 첫날부터 하루에 한 곡씩 차례로)</span>
+      <textarea id="bulkLinks" rows="3" placeholder="https://youtu.be/…&#10;https://youtu.be/…" autocomplete="off"></textarea></label>
+    <p class="hint" id="bulkLinksMsg" role="status"></p>
     <div id="bulkDays"></div>
     <label class="checkrow"><input type="checkbox" id="bulkPushChk"> <b>저장하면 알림 보내기</b> <span class="hint">(알림 받기를 켠 대원에게 · 밤 10시~아침 8시에 저장하면 아침 8시에 보냄)</span></label>
     <p class="err" id="bulkErr" role="alert" hidden></p>
@@ -3683,7 +3688,7 @@ function bulkRow(date) {
       el('label', { class: 'field' }, '악보 링크 ', el('span', { class: 'hint' }, '(한 줄에 하나)'), scores),
       linkRow('실황 영상', live, { wide: true, song })));
 
-  return { date, node, title: titleInput, conductor, pianist, parts, scores, live };
+  return { date, node, title: titleInput, conductor, pianist, parts, scores, live, autoBtn, autoSay };
 }
 
 function renderBulkDays() {
@@ -3713,6 +3718,7 @@ function openBulk() {
   $('bulkStart').value = nextMonday();
   $('bulkDaysSel').value = '6';
   $('bulkErr').hidden = true;
+  $('bulkLinks').value = ''; $('bulkLinksMsg').textContent = '';
   $('bulkPushChk').checked = false; pushHints();
   renderBulkDays();
   fillNameLists(); // 지휘·반주 이름 고르기 목록은 본문 창과 같이 씀
@@ -3781,6 +3787,29 @@ $('bulkDlg').addEventListener('close', closePartPreviews);
 $('bulkStart').onchange = renderBulkDays;
 $('bulkDaysSel').onchange = renderBulkDays;
 $('bulkType').append(...ASSEMBLY_TYPES.map(t => el('option', { value: t }, typeLabel(t))));
+// 유튜브 링크 한 번에: 붙인 순서대로 첫날부터 하루에 한 곡 — 영상 제목을 찬양 제목으로(비어 있을 때만), 링크는 [듣기], 파트 영상은 자동 찾기(노란 칸)
+async function bulkFromLinks() {
+  const ids = [...new Set($('bulkLinks').value.split(/\s+/).map(ytIdOf).filter(Boolean))], say = t => { $('bulkLinksMsg').textContent = t; };
+  if (!ids.length) return say('');
+  if (ids.length > bulkRows.length) { $('bulkDaysSel').value = String(Math.min(ids.length, 7)); renderBulkDays(); }
+  const n = Math.min(ids.length, bulkRows.length), seq = bulkFromLinks.seq = (bulkFromLinks.seq || 0) + 1;
+  say(`${n}곡의 제목과 파트 영상을 찾는 중…`);
+  for (let i = 0; i < n; i++) {
+    const r = bulkRows[i], url = `https://youtu.be/${ids[i]}`;
+    if (r.parts['전체'].value.trim() === url) continue; // 이미 넣은 링크
+    r.parts['전체'].value = url; r.parts['전체'].classList.add('autofilled');
+    if (!r.title.value.trim()) {
+      try {
+        const o = await (await fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent(url), { signal: AbortSignal.timeout(8000) })).json();
+        if (!r.title.value.trim()) r.title.value = songTitle(o.title);
+      } catch {}
+    }
+    if (seq !== bulkFromLinks.seq) return; // 링크를 또 고쳐 새로 시작함
+    if (r.title.value.trim()) await fillParts(r.title.value.trim(), p => r.parts[p], r.autoBtn, t => { r.autoSay.textContent = t; }, YT_PARTS);
+  }
+  say(`${n}곡을 넣었어요.${ids.length > n ? ` 링크 ${ids.length}개 중 ${n}일까지만 넣었어요 (최대 7일).` : ''} 제목·노란 칸(자동으로 찾은 영상)을 저장 전에 확인해 주세요.`);
+}
+$('bulkLinks').addEventListener('input', () => { clearTimeout(bulkFromLinks.t); bulkFromLinks.t = setTimeout(bulkFromLinks, 400); });
 $('bulkDaysSel').append(...Array.from({ length: 7 }, (_, i) => el('option', { value: i + 1 }, `${i + 1}일`)));
 
 /* ===== 유튜브 링크로 곡 넣기 (2026-12-13) =====
