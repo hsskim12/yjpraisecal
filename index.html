@@ -843,7 +843,7 @@
   .footbrand span:not(.ver) { display: flex; flex-direction: column; line-height: 1.2; } .footbrand b { color: var(--ink); font-size: 15px; }
 
   /* 아래 메뉴 4칸 */
-  .tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: grid; grid-template-columns: repeat(5, 1fr); background: var(--dark); padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); gap: 4px; }
+  .tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); background: var(--dark); padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); gap: 4px; }
   .tabbar[hidden] { display: none; }
   @media (min-width: 600px) { .tabbar, body:has(#publicView:not([hidden])) .player { max-width: 570px; margin-inline: auto; } .tabbar { border-radius: 16px 16px 0 0; } } /* PC 세 칸(2단계) 전까지는 가운데 한 줄에 맞춤 */
   .tabbar button { min-height: 52px; border: 0; border-radius: 10px; background: none; color: #aab3c2; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; transition: color .15s, background .15s; }
@@ -1660,6 +1660,9 @@ let loadState = 'loading', loadMsg = '', staleMsg = '', refreshing = false, last
 let viewY = +TODAY.slice(0, 4), viewM = +TODAY.slice(5, 7);
 const thisPeriod = () => Math.floor((+TODAY.slice(5, 7) - 1) / 2); // 오늘이 속한 2개월 구간 (0=1·2월 … 5=11·12월)
 let viewB = thisPeriod(); // 집회특송·연습 영상에서 보고 있는 구간
+// 2026-12-13 사용자: 영상 탭(연습 영상·실황 보기) 감춤 — 다시 열려면 true로 (코드·데이터는 그대로)
+const SHOW_VIDEO_TAB = false;
+$('tabBar').querySelector('[data-tab="video"]').hidden = !SHOW_VIDEO_TAB;
 let tab = 'home';       // 아래 메뉴 4칸: 'home'(내 파트) / 'all'(전체 일정: 월별·연간·집회 특송) / 'video'(연습 영상·실황) / 'notice'(공지·설정)
 let mode = 'upcoming';  // 'upcoming'(8주) / 'month'(고른 달) / 'year'(고른 해) / 'assembly'(집회특송) / 'rehearsal'(연습 영상) / 'live'(실황)
 let upcomingStart = nextSunday();
@@ -1677,7 +1680,7 @@ const ssGet = k => { try { return sessionStorage.getItem(k); } catch { return nu
 let restoreView = null;
 try {
   const v = JSON.parse(ssGet(VIEW_KEY));
-  if (v && ['home', 'all', 'video', 'men', 'notice'].includes(v.tab)) {
+  if (v && ['home', 'all', 'video', 'men', 'notice'].includes(v.tab) && (SHOW_VIDEO_TAB || v.tab !== 'video')) {
     tab = v.tab;
     if (['month', 'year', 'assembly', 'rehearsal', 'live'].includes(v.mode)) mode = v.mode;
     if (Number.isInteger(v.viewY)) viewY = v.viewY;
