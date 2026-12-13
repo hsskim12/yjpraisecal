@@ -393,11 +393,7 @@
   @media (hover: hover) { .status button:hover { background: rgb(255 255 255 / .26); } }
   .status .toastx { min-width: 36px; padding: 5px 0; }
   .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
-  .helprow { display: flex; align-items: flex-start; gap: 10px; }
-  .helprow .help { flex: 1; min-width: 0; }
-  .logout { color: var(--muted); flex-shrink: 0; }   /* 도움말 줄 오른쪽 — 편집 버튼들과 떨어뜨림 */
   .help { margin: 0 0 12px; font-size: 15px; color: var(--muted); }
-  .help summary { cursor: pointer; font-weight: 600; color: var(--navy); padding: 6px 0; }
   .help p { margin: 6px 0 0; line-height: 1.6; }
   .btn { border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 9px 14px; font-weight: 600; }
   a.btn { display: inline-flex; align-items: center; justify-content: center; } /* 링크 버튼도 높이가 커지면 글자를 가운데로 (button은 원래 가운데) */
@@ -844,10 +840,11 @@
   .footbrand span:not(.ver) { display: flex; flex-direction: column; line-height: 1.2; } .footbrand b { color: var(--ink); font-size: 15px; }
 
   /* 아래 메뉴 4칸 */
-  .tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); background: var(--dark); padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); gap: 4px; }
+  .tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(max-content, 1fr); background: var(--dark); padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); gap: 4px; }
+  @media (max-width: 400px) { .tabbar { padding-inline: 2px; gap: 0; } } /* 360px 이하·큰 글자: 칸 사이를 줄여 '전체 일정'이 한 줄에 */
   .tabbar[hidden] { display: none; }
   @media (min-width: 600px) { .tabbar, body:has(#publicView:not([hidden])) .player { max-width: 570px; margin-inline: auto; } .tabbar { border-radius: 16px 16px 0 0; } } /* PC 세 칸(2단계) 전까지는 가운데 한 줄에 맞춤 */
-  .tabbar button { min-height: 52px; border: 0; border-radius: 10px; background: none; color: #aab3c2; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; transition: color .15s, background .15s; }
+  .tabbar button { min-height: 52px; padding: 0 2px; white-space: nowrap; letter-spacing: -.02em; border: 0; border-radius: 10px; background: none; color: #aab3c2; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; transition: color .15s, background .15s; }
   @media (hover: hover) { .tabbar button:hover { color: #fff; } }
   .tabbar button[aria-current="true"] { color: #fff; font-weight: 800; background: rgb(255 255 255 / .12); } /* 지금 탭: 옅은 바탕 칸 (PC 머리글 메뉴와 같은 모양) */
   /* 재생창은 아래 메뉴 바로 위 */
@@ -952,7 +949,7 @@
   .tbnav .btn { width: 44px; min-height: 44px; padding: 0; font-size: 18px; }
   .tbnav b { font-size: 17px; }
   .tbl { background: #fff; border-radius: 14px; padding: 4px 0; }
-  .tbrow { display: grid; grid-template-columns: 120px minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) 96px 44px; gap: 8px; align-items: center; padding: 8px 14px; border-top: 1px solid var(--line); }
+  .tbrow { display: grid; grid-template-columns: 28px 120px minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) 96px 44px; gap: 8px; align-items: center; padding: 8px 14px; border-top: 1px solid var(--line); }
   .tbrow.tbhead { border-top: 0; color: var(--muted); font-size: 14px; font-weight: 600; padding-block: 10px 4px; }
   .tbrow.dirty { background: #fffdf0; }
   #ytAddRows { display: grid; gap: 12px; margin: 12px 0; }
@@ -969,7 +966,7 @@
   .tbrow.empty { text-align: left; color: inherit; background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 8px 14px; } /* 빈 화면용 .empty(가운데·점선 상자)가 표 줄에 섞이지 않게 */
   .tbrow.empty input { border-style: dashed; background: transparent; }
   .tbdate b { display: block; font-size: 16px; }
-  .tbdate small { color: var(--red); font-size: 13px; min-width: 0; overflow-wrap: anywhere; } .tbdate small.special { color: var(--navy); }
+  .tbdate small { display: inline-block; max-width: 100%; box-sizing: border-box; margin-top: 2px; padding: 1px 8px; border-radius: 10px; background: #fdecec; color: var(--red); font-size: 13px; min-width: 0; overflow-wrap: anywhere; } .tbdate small.special { background: var(--navy-soft); color: var(--navy); } /* 날짜 꼬리표 */
   .tbrow input { width: 100%; box-sizing: border-box; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-size: 16px; color: var(--navy); background: #fff; }
   .tbrow input.dirty { border: 2px solid #d4a72c; }
   .tbvid { width: 100%; min-height: 40px; padding: 0 10px; border: 0; border-radius: 8px; background: none; box-shadow: inset 0 0 0 1px var(--line); color: var(--muted); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
@@ -986,7 +983,7 @@
   :is(.tbcond, .tbpian):focus-within .tbnames { display: flex; } /* PC: 누른 칸 아래에 띄움 (줄 높이가 바뀌어 화면이 밀리지 않게) */
   .tbname { min-height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 18px; background: #fff; font: inherit; font-size: 14px; color: var(--navy); cursor: pointer; }
   .tbname[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; font-weight: 700; }
-  .tbfound > div { display: grid; gap: 10px; padding: 12px 14px 14px 118px; background: var(--surface-sunken); border-top: 1px solid var(--line); }
+  .tbfound > div { display: grid; gap: 10px; padding: 12px 14px 14px 178px; background: var(--surface-sunken); border-top: 1px solid var(--line); }
   .tbfoundhead { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
   .tbfoundhead small { color: var(--muted); font-size: 13px; }
   .tbfoundbtns { display: flex; gap: 8px; }
@@ -1001,12 +998,29 @@
   .tbmove input { flex: 1; min-height: 44px; padding: 0 8px; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-size: 16px; }
   .tbclose { width: 100%; margin-top: 8px; min-height: 44px; }
   .tbsec { padding: 18px 14px 6px; border-top: 1px solid var(--line); font-size: 16px; font-weight: 700; }
+  /* B안: 편집 화면 = 왼쪽 남색 메뉴 + 표 (휴대폰은 위 가로 메뉴) */
+  body:has(#editorView:not([hidden])) main.wrap { max-width: 1240px; }
+  .edgrid { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 20px; align-items: start; }
+  #edNav { position: sticky; top: 12px; display: flex; flex-direction: column; gap: 4px; padding: 10px; border-radius: 14px; background: var(--dark); }
+  #edNav button { min-height: 44px; padding: 0 14px; border: 0; border-radius: 10px; background: none; color: rgb(255 255 255 / .82); font: inherit; font-size: 15px; font-weight: 600; text-align: left; white-space: nowrap; cursor: pointer; transition: background .15s; }
+  #edNav button[aria-current="page"], #edNav button[aria-expanded="true"] { background: rgb(255 255 255 / .16); color: #fff; }
+  #edNav [data-pane="men"] { margin-bottom: 8px; }
+  #edNav #logoutBtn { margin-top: 8px; color: rgb(255 255 255 / .6); }
+  #edNav #pushCount { margin: 8px 14px 0; color: rgb(255 255 255 / .6); font-size: 13px; }
+  @media (hover: hover) { #edNav button:hover { background: rgb(255 255 255 / .1); color: #fff; } }
+  #edHelp { padding: 4px 14px 12px; border-radius: 12px; background: #fff; }
+  @media (max-width: 720px) {
+    .edgrid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    #edNav { position: static; flex-direction: row; overflow-x: auto; padding: 6px; scrollbar-width: none; }
+    #edNav button { flex: none; padding: 0 12px; }
+    #edNav [data-pane="men"], #edNav #logoutBtn { margin: 0; }
+    #edNav #pushCount { display: none; }
+  }
   .tbdate { position: relative; }
-  .tbtitle:has(.tbhandle) { display: flex; align-items: center; gap: 2px; } .tbtitle:has(.tbhandle) input { flex: 1; min-width: 0; }
-  .tbrow[data-slot]:not(:has(.tbhandle)) .tbtitle { padding-left: 24px; } /* 빈 자리도 제목 칸 줄을 맞춤 */
-  .tbhandle { flex: none; width: 28px; height: 44px; margin-left: -6px; padding: 0; border: 0; background: none; color: var(--muted); font-size: 20px; line-height: 1; touch-action: none; cursor: grab; }
+  .tbgrip { display: flex; justify-content: center; }
+  .tbhandle { flex: none; width: 28px; height: 44px; padding: 0; border: 0; background: none; color: var(--muted); font-size: 20px; line-height: 1; touch-action: none; cursor: grab; }
   .tbrow.dragging { cursor: grabbing; }
-  .tbrow.dragging :is(.tbtitle, .tbcond, .tbpian, .tbv) { position: relative; z-index: 5; transform: translateY(var(--dy, 0)); background: #fff; box-shadow: 0 8px 16px rgb(0 0 0 / .18); border-radius: 10px; }
+  .tbrow.dragging :is(.tbgrip, .tbtitle, .tbcond, .tbpian, .tbv) { position: relative; z-index: 5; transform: translateY(var(--dy, 0)); background: #fff; box-shadow: 0 8px 16px rgb(0 0 0 / .18); border-radius: 10px; }
   .tbrow.over :is(.tbtitle, .tbcond, .tbpian, .tbv) { outline: 2px dashed var(--accent); outline-offset: 2px; border-radius: 10px; }
   dialog.sheet { width: min(420px, calc(100% - 24px)); }
   @media (max-width: 720px) { dialog.sheet { margin: auto 0 0; width: 100%; max-width: 100%; border-radius: 18px 18px 0 0; } }
@@ -1014,12 +1028,12 @@
   @media (max-width: 720px) {
     .tbl { background: none; padding: 0; display: grid; gap: 12px; }
     .tbrow.tbhead { display: none; }
-    .tbrow { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "date act" "title title" "cond pian" "vid vid"; align-items: start; background: #fff; border-radius: 14px; border-top: 0; padding: 14px; }
+    .tbrow { grid-template-columns: 28px minmax(0, 1fr) minmax(0, 1fr) 44px; grid-template-areas: "grip date date act" "title title title title" "cond cond pian pian" "vid vid vid vid"; align-items: start; background: #fff; border-radius: 14px; border-top: 0; padding: 14px; }
     .tbrow.empty { background: transparent; box-shadow: inset 0 0 0 1px var(--line-strong); border-top: 0; border-radius: 14px; padding: 14px; }
     .tbrow.dirty { box-shadow: inset 0 0 0 2px var(--warn-line); }
-    .tbdate { grid-area: date; display: flex; align-items: baseline; gap: 8px; } .tbtitle { grid-area: title; } .tbcond { grid-area: cond; } .tbpian { grid-area: pian; } .tbv { grid-area: vid; } .tbact { grid-area: act; }
+    .tbgrip { grid-area: grip; } .tbdate { grid-area: date; display: flex; align-items: baseline; gap: 8px; } .tbtitle { grid-area: title; } .tbcond { grid-area: cond; } .tbpian { grid-area: pian; } .tbv { grid-area: vid; } .tbact { grid-area: act; }
     .tbrow.empty:not(:focus-within) :is(.tbcond, .tbpian, .tbv) { display: none; }
-    .tbrow.empty:not(:focus-within) { grid-template-areas: "date act" "title title"; }
+    .tbrow.empty:not(:focus-within) { grid-template-areas: "grip date date act" "title title title title"; }
     .tbdate { align-self: center; }
     .tbfound > div { padding: 14px; border: 0; border-radius: 14px; }
     .tbnames { position: static; width: auto; max-width: none; margin-top: 6px; padding: 0; background: none; box-shadow: none; }
@@ -1208,29 +1222,32 @@
   <!-- 편집 화면 (#edit, 로그인 후) -->
   <div id="editorView" hidden>
     <h1>찬양 일정 편집</h1>
+    <div class="edgrid">
+    <nav id="edNav" aria-label="편집 메뉴">
+      <button type="button" data-pane="up" aria-current="page">곡 일정</button>
+      <button type="button" data-pane="past">지난 일정</button>
+      <button type="button" data-pane="men">남성중창</button>
+      <button type="button" id="noticeBtn">공지사항</button>
+      <button type="button" id="rosterBtn">대원 명단</button>
+      <button type="button" id="helpBtn" aria-expanded="false" aria-controls="edHelp">도움말</button>
+      <p id="pushCount" hidden></p>
+      <button type="button" id="logoutBtn">로그아웃</button>
+    </nav>
     <div id="edBody">
-      <div class="helprow">
-      <details class="help">
-        <summary>도움말 — 편집·순서 바꾸기 방법</summary>
+      <div class="help" id="edHelp" hidden>
         <p>저장하거나 삭제하면 사이트에 바로 반영됩니다. 삭제한 뒤 잠깐 뜨는 [되돌리기]로 살릴 수 있어요.
           영상 칸의 숫자는 입력된 파트 영상 수입니다.</p>
-        <p><b>순서 바꾸기:</b> 표 줄의 ⠿를 잡고 다른 날짜 줄에 끌어 놓으세요. 곡이 있는 날짜에 놓으면 사이의 곡들이 한 칸씩 밀립니다.
+        <p><b>순서 바꾸기:</b> 줄 맨 앞의 ⠿를 잡고 다른 날짜 줄에 끌어 놓으세요. 곡이 있는 날짜에 놓으면 사이의 곡들이 한 칸씩 밀립니다.
           옮기면 바로 저장되고(알림은 안 감), 잠깐 뜨는 [되돌리기]로 원래대로 돌릴 수 있어요. 줄의 ⋯ 메뉴에서 [다른 날로 옮기기]·[한 주씩 밀기]도 됩니다.</p>
         <p><b>키보드로 옮기기:</b> Tab으로 ⠿까지 간 뒤 <b>Alt+↑ / Alt+↓</b>로 한 칸씩 옮길 수 있습니다.</p>
-      </details>
-      <button type="button" class="btn logout" id="logoutBtn">로그아웃</button>
       </div>
       <div class="toolbar">
         <button type="button" class="btn primary" id="ytAddBtn">유튜브 링크로 곡 넣기</button>
         <button type="button" class="btn" id="addBtn">+ 일정 추가</button>
         <button type="button" class="btn" id="bulkBtn">+ 집회 일정 추가</button>
-        <button type="button" class="btn" id="noticeBtn">공지사항 수정</button>
-        <button type="button" class="btn" id="rosterBtn">대원 명단</button>
-        <button type="button" class="btn" id="pastBtn" hidden></button>
       </div>
       <p class="edwarn" id="tbdWarn" hidden></p>
       <p class="hint edtip" id="dragTip" hidden>곡 순서를 바꾸려면 표 줄의 <b>⠿</b>를 손가락으로 잡고 다른 날짜 줄에 끌어 놓으세요. <button type="button" class="linkbtn" id="dragTipClose">알겠습니다</button></p>
-      <p class="hint" id="pushCount" hidden></p>
       <p class="edwarn" id="backupWarn" role="status" hidden></p>
       <section class="rsvpadmin" id="rsvpAdmin" hidden></section>
       <div class="searchrow">
@@ -1248,6 +1265,7 @@
         <span id="tbCount"></span>
         <button type="button" class="btn primary" id="tbNotify">알림 보내기</button>
       </div>
+    </div>
     </div>
   </div>
 
@@ -1563,15 +1581,6 @@ const TYPES = ['주일 찬양', '대집회 특송', '중집회 특송', '모두�
 const MEN = '남성중창';
 const MEN_PARTS = ['전체', '소프라노', '테너', '베이스', '반주'];
 const partsOf = type => type === MEN ? MEN_PARTS : PARTS;
-// v16.0에서 테너1·테너2로 저장한 남성중창 링크는 소프라노·테너로 읽음 (관리자가 다시 저장하면 새 칸으로 옮겨 저장됨)
-const OLD_MEN = { '테너1': '소프라노', '테너2': '테너' };
-function menParts(e) {
-  if (e.type !== MEN || !e.parts) return e;
-  const p = { ...e.parts };
-  Object.entries(OLD_MEN).forEach(([o, n]) => { if (p[o] && !p[n]) p[n] = p[o]; delete p[o]; });
-  delete p['바리톤'];
-  return { ...e, parts: p };
-}
 const ASSEMBLY_TYPES = ['대집회 특송', '중집회 특송'];  // [집회특송] 화면에 모아 보는 구분
 const typeLabel = type => ({ '주일 찬양': '주일', '대집회 특송': '집회', '중집회 특송': '중집회', '모두회 특송': '모두회', '구역모임 특송': '구역' })[type] || type;
 const TYPE_CUSTOM = '__custom__'; // 목록에 없는 구분을 직접 적을 때
@@ -1672,7 +1681,7 @@ let tab = 'home';       // 아래 메뉴 4칸: 'home'(내 파트) / 'all'(전체
 let mode = 'upcoming';  // 'upcoming'(8주) / 'month'(고른 달) / 'year'(고른 해) / 'assembly'(집회특송) / 'rehearsal'(연습 영상) / 'live'(실황)
 let upcomingStart = nextSunday();
 let query = '';         // 검색어
-let showPast = false;   // 편집 화면에서 지난 일정 펼침
+let edPane = 'up';      // 편집 화면 메뉴: up 곡 일정(다가오는 곡) · past 지난 일정 · men 남성중창
 let saving = false;     // 저장·삭제를 서버에 보내는 중
 // 연도별 보기·연습 영상의 정렬 (참이면 최근부터). 이 기기에만 저장
 // 연도별은 달력 차례대로, 연습 영상은 새로 올린 것부터가 기본
@@ -1794,7 +1803,7 @@ function api(body, query = {}) {
 }
 
 function applyData(d) {
-  events = sorted((d.events || []).map(menParts));
+  events = sorted(d.events || []);
   notices = Array.isArray(d.notices) ? d.notices : [];
   rehearsals = (Array.isArray(d.rehearsals) ? d.rehearsals : []).sort((a, b) => b.date.localeCompare(a.date));
   roster = Array.isArray(d.roster) ? d.roster : [];
@@ -2766,6 +2775,8 @@ function flash(msg, isErr, undo) {
   if (!isErr) flash.t = setTimeout(hide, undo ? 8000 : 4000);
 }
 
+// 저장 실패 뒤 [입력한 내용 다시 열기]: 그때 받은 최신 목록의 수정시각을 base로 (base 없이 열면 다시 저장할 때 충돌 검사를 안 거쳐 남의 수정을 덮음)
+function reopenSaved(saved) { openForm({ ...saved, updated: events.find(e => e.id === saved.id)?.updated }); }
 // 로그인 만료면 로그인 화면으로, 그 밖의 오류는 편집 화면에 안내
 // reopen: 입력하던 창을 그대로 다시 여는 버튼 (저장에 실패해도 쓴 내용을 다시 치지 않게)
 function handleErr(err, reopen) {
@@ -2876,7 +2887,7 @@ function renderTable() {
   fillNameLists();
   const a = document.activeElement, keep = a?.dataset?.tk && [tbAlias.get(a.dataset.tk) || a.dataset.tk, a.dataset.f, a.selectionStart];
   tbAlias.clear();
-  const head = edQuery ? '' : el('div', { class: 'tbnav' },
+  const head = edQuery || edPane !== 'up' ? '' : el('div', { class: 'tbnav' },
     el('button', { type: 'button', class: 'btn', 'aria-label': '앞 8주', onclick: () => { tbOff--; renderTable(); } }, '‹'),
     el('b', {}, `${fmtDate(start)} – ${fmtDate(end)}`),
     el('button', { type: 'button', class: 'btn', 'aria-label': '다음 8주', onclick: () => { tbOff++; renderTable(); } }, '›'),
@@ -2912,10 +2923,7 @@ function renderTable() {
         const now = $('edTable').querySelector(`.tbrow[data-k="${CSS.escape(key)}"]`);
         if (!now?.contains(document.activeElement)) tbSaveRow(key);
       }) },
-      el('div', { class: 'tbdate', role: 'cell' },
-        el('b', {}, far && r.date.slice(0, 4) !== TODAY.slice(0, 4) ? `${r.date.slice(2, 4)}.${md(r.date)}` : md(r.date)), el('small', { class: r.type !== '주일 찬양' ? 'special' : null }, `${DOW[dowOf(r.date)]} · ${typeLabel(r.type)}${r.ev ? '' : ' · 빈 자리'}`),
-        r.ev && tbSaved.has(r.ev.id) && el('span', { class: 'tbsaved' }, '저장됨 ✓')),
-      el('div', { class: 'tbtitle', role: 'cell' },
+      el('div', { class: 'tbgrip', role: 'cell' },
         slot >= 0 && r.ev && el('button', { type: 'button', class: 'tbhandle', 'data-hid': r.ev.id, title: '곡을 끌어서 다른 날짜로 옮기기 — 날짜는 그대로 (키보드는 Alt+↑/↓)',
           'aria-label': `${md(r.date)} 「${r.ev.title}」 옮기기`, onpointerdown: e => tbStartDrag(e, slots, slot),
           onkeydown: e => {
@@ -2925,8 +2933,11 @@ function renderTable() {
             if (to < 0 || to >= slots.length) return;
             tbDrop(slots, slot, to);
             $('edTable').querySelector(`.tbhandle[data-hid="${CSS.escape(r.ev.id)}"]`)?.focus();
-          } }, '⠿'),
-        input(r, 'title', '찬양 제목')),
+          } }, '⠿')),
+      el('div', { class: 'tbdate', role: 'cell' },
+        el('b', {}, far && r.date.slice(0, 4) !== TODAY.slice(0, 4) ? `${r.date.slice(2, 4)}.${md(r.date)}` : md(r.date)), el('small', { class: r.type !== '주일 찬양' ? 'special' : null }, `${DOW[dowOf(r.date)]} · ${typeLabel(r.type)}${r.ev ? '' : ' · 빈 자리'}`),
+        r.ev && tbSaved.has(r.ev.id) && el('span', { class: 'tbsaved' }, '저장됨 ✓')),
+      el('div', { class: 'tbtitle', role: 'cell' }, input(r, 'title', '찬양 제목')),
       el('div', { class: 'tbcond', role: 'cell' }, input(r, 'conductor', '지휘', 'conductorList'), names(r, 'conductor')),
       el('div', { class: 'tbpian', role: 'cell' }, input(r, 'pianist', '반주', 'pianistList'), names(r, 'pianist')),
       el('div', { class: 'tbv', role: 'cell' }, vid),
@@ -2944,15 +2955,16 @@ function renderTable() {
     $('edSearchSummary').textContent = found.length ? `"${edQuery}" ${found.length}건 · 지난 일정 포함` : `"${edQuery}"에 맞는 일정이 없습니다. 검색어를 바꾸거나 지워 보세요.`;
     body = found.flatMap(ev => rowOf(evRow(ev), -1, true));
   } else {
-    const men = events.filter(e => isMen(e) && e.date >= TODAY), past = showPast ? events.filter(e => e.date < TODAY).reverse() : [];
-    body = [...rows.flatMap(r => rowOf(r, slots.indexOf(r))),
-      ...(men.length ? [sec(`남성중창 ${men.length}곡`), ...men.flatMap(ev => rowOf(evRow(ev), -1, true))] : []),
-      ...(past.length ? [sec(`지난 일정 ${past.length}건 · 최근 것부터`, 'pastHead'), ...past.flatMap(ev => rowOf(evRow(ev), -1, true))] : [])];
+    const men = events.filter(e => isMen(e) && e.date >= TODAY), past = events.filter(e => e.date < TODAY).reverse();
+    const list = (arr, title, none, id) => arr.length ? [sec(title, id), ...arr.flatMap(ev => rowOf(evRow(ev), -1, true))] : [el('p', { class: 'hint tbnone' }, none)];
+    body = edPane === 'past' ? list(past, `지난 일정 ${past.length}건 · 최근 것부터`, '지난 일정이 없습니다.', 'pastHead')
+      : edPane === 'men' ? list(men, `남성중창 ${men.length}곡`, '다가오는 남성중창 곡이 없습니다. [+ 일정 추가]에서 구분을 남성중창으로 고르세요.')
+      : rows.flatMap(r => rowOf(r, slots.indexOf(r)));
   }
   $('edSearchSummary').hidden = !edQuery;
   $('edTable').replaceChildren(head,
     el('div', { class: 'tbl', role: 'table', 'aria-label': '앞으로 8주 일정' },
-      el('div', { class: 'tbrow tbhead', role: 'row' }, ...['날짜', '찬양 제목', '지휘', '반주', '영상', ''].map(t => el('div', { role: 'columnheader' }, t))),
+      el('div', { class: 'tbrow tbhead', role: 'row' }, ...['', '날짜', '찬양 제목', '지휘', '반주', '영상', ''].map(t => el('div', { role: 'columnheader' }, t))),
       ...body),
     el('p', { class: 'hint' }, '칸에 적고 다른 줄로 넘어가거나 Enter를 누르면 그 줄이 저장됩니다(알림은 안 감). 제목을 적으면 파트 영상을 찾아 줄 아래에 보여 줍니다. 순서는 ⠿를 끌어 다른 날 줄에 놓으면 바뀝니다.'));
   tbBarUpdate();
@@ -3150,9 +3162,7 @@ function tbAddDay() {
 }
 $('tbNotify').onclick = tbNotify;
 function renderEditor() {
-  const pastCount = events.filter(e => e.date < TODAY).length;
-  $('pastBtn').hidden = !pastCount || !!edQuery;
-  $('pastBtn').textContent = showPast ? '지난 일정 숨기기' : `지난 일정 ${pastCount}건 보기`;
+  $('edNav').querySelectorAll('[data-pane]').forEach(b => !edQuery && b.dataset.pane === edPane ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   renderRsvpAdmin();
   loadRsvpAdmin();
   renderEdNotes();
@@ -3602,13 +3612,13 @@ form.addEventListener('submit', async e => {
     const ids = new Set(saves.map(x => x.id));
     mutate({ action: 'batch', token, saves, deletes: [], ...(notify && { notify: { ...notify, count: saves.length } }) },
       () => { events = sorted([...events.filter(e => !ids.has(e.id)), ...shifted, saved]); },
-      `「${ev.title}」을(를) 저장하고 ${shifted.length}곡을 한 칸씩 밀었습니다.`, null, () => openForm(saved));
+      `「${ev.title}」을(를) 저장하고 ${shifted.length}곡을 한 칸씩 밀었습니다.`, null, () => reopenSaved(saved));
     markSaved(saved.id);
     return;
   }
   mutate({ action: 'save', token, id: editingId, event: ev, base: editingBase, ...(notify && { notify }) }, // base: 열 때의 수정시각 — 그사이 남이 고쳤으면 서버가 거절
     () => { events = sorted([...events.filter(e => e.id !== saved.id), saved]); },
-    `「${ev.title}」을(를) 저장했습니다.`, null, () => openForm(saved));
+    `「${ev.title}」을(를) 저장했습니다.`, null, () => reopenSaved(saved));
   markSaved(saved.id);
 });
 
@@ -4146,11 +4156,13 @@ $('addBtn').onclick = () => openForm(null);
 $('bulkBtn').onclick = openBulk;
 $('ytAddBtn').onclick = openYtAdd;
 $('cancelBtn').onclick = $('cancelTop').onclick = () => askClose($('dlg'));
-$('pastBtn').onclick = () => {
-  showPast = !showPast;
+$('edNav').querySelectorAll('[data-pane]').forEach(b => b.onclick = () => {
+  edPane = b.dataset.pane;
+  if (edQuery) { $('edSearch').value = ''; edQuery = ''; } // 메뉴를 누르면 검색을 풀고 그 칸으로
   renderEditor();
-  if (showPast) $('pastHead')?.scrollIntoView({ block: 'start' }); // 펼친 지난 일정으로 바로 이동
-};
+  if ($('edBody').getBoundingClientRect().top < 0) $('edBody').scrollIntoView({ block: 'start' });
+});
+$('helpBtn').onclick = () => { const h = $('edHelp'); h.hidden = !h.hidden; $('helpBtn').setAttribute('aria-expanded', String(!h.hidden)); };
 let inputT; // 검색은 입력이 150ms 멈춘 뒤 그림 (한글 자모마다 화면 전체를 다시 그리지 않게)
 $('edSearch').oninput = e => { edQuery = e.target.value.trim(); clearTimeout(inputT); inputT = setTimeout(renderEditor, 150); };
 $('edSearch').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); } };
