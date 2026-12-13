@@ -451,6 +451,9 @@
   .partrow { display: grid; grid-template-columns: 64px 1fr auto auto; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 15px; }
   .partrow input { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px; min-width: 0; }
   .partrow .iconbtn { width: 42px; height: 42px; }
+  .partrow .iconbtn.thumb { width: 76px; padding: 0; overflow: hidden; position: relative; } /* 16:9 썸네일 */
+  .partrow .iconbtn.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .partrow .iconbtn.thumb span { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-size: 14px; text-shadow: 0 1px 3px rgb(0 0 0 / .8); }
   .autorow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 10px; }
   .autorow .btn, .refsearch .btn { padding: 7px 12px; font-size: 15px; }
   .partrow input.autofilled { background: var(--warn-bg); border-color: var(--warn-line); } /* 자동으로 채운 칸 — 고치면 원래 색 */
@@ -997,9 +1000,12 @@
   .tbclose { width: 100%; margin-top: 8px; min-height: 44px; }
   .tbsec { padding: 18px 14px 6px; border-top: 1px solid var(--line); font-size: 16px; font-weight: 700; }
   .tbdate { position: relative; }
-  .tbhandle { float: left; width: 28px; height: 44px; margin: -4px 2px 0 0; padding: 0; border: 0; background: none; color: var(--muted); font-size: 20px; line-height: 1; touch-action: none; cursor: grab; }
-  .tbrow.dragging { position: relative; z-index: 5; background: #fff; box-shadow: 0 8px 20px rgb(0 0 0 / .2); cursor: grabbing; }
-  .tbrow.over { outline: 2px dashed var(--accent); outline-offset: -2px; }
+  .tbtitle:has(.tbhandle) { display: flex; align-items: center; gap: 2px; } .tbtitle:has(.tbhandle) input { flex: 1; min-width: 0; }
+  .tbrow[data-slot]:not(:has(.tbhandle)) .tbtitle { padding-left: 24px; } /* 빈 자리도 제목 칸 줄을 맞춤 */
+  .tbhandle { flex: none; width: 28px; height: 44px; margin-left: -6px; padding: 0; border: 0; background: none; color: var(--muted); font-size: 20px; line-height: 1; touch-action: none; cursor: grab; }
+  .tbrow.dragging { cursor: grabbing; }
+  .tbrow.dragging :is(.tbtitle, .tbcond, .tbpian, .tbv) { position: relative; z-index: 5; transform: translateY(var(--dy, 0)); background: #fff; box-shadow: 0 8px 16px rgb(0 0 0 / .18); border-radius: 10px; }
+  .tbrow.over :is(.tbtitle, .tbcond, .tbpian, .tbv) { outline: 2px dashed var(--accent); outline-offset: 2px; border-radius: 10px; }
   dialog.sheet { width: min(420px, calc(100% - 24px)); }
   @media (max-width: 720px) { dialog.sheet { margin: auto 0 0; width: 100%; max-width: 100%; border-radius: 18px 18px 0 0; } }
   /* 좁은 화면: 표 → 주마다 카드 (같은 칸·같은 기능) */
@@ -2899,7 +2905,10 @@ function renderTable() {
         if (!now?.contains(document.activeElement)) tbSaveRow(key);
       }) },
       el('div', { class: 'tbdate', role: 'cell' },
-        slot >= 0 && r.ev && el('button', { type: 'button', class: 'tbhandle', 'data-hid': r.ev.id, title: '끌어서 다른 날로 옮기기 (키보드는 Alt+↑/↓)',
+        el('b', {}, far && r.date.slice(0, 4) !== TODAY.slice(0, 4) ? `${r.date.slice(2, 4)}.${md(r.date)}` : md(r.date)), el('small', { class: r.type !== '주일 찬양' ? 'special' : null }, `${DOW[dowOf(r.date)]} · ${typeLabel(r.type)}${r.ev ? '' : ' · 빈 자리'}`),
+        r.ev && tbSaved.has(r.ev.id) && el('span', { class: 'tbsaved' }, '저장됨 ✓')),
+      el('div', { class: 'tbtitle', role: 'cell' },
+        slot >= 0 && r.ev && el('button', { type: 'button', class: 'tbhandle', 'data-hid': r.ev.id, title: '곡을 끌어서 다른 날짜로 옮기기 — 날짜는 그대로 (키보드는 Alt+↑/↓)',
           'aria-label': `${md(r.date)} 「${r.ev.title}」 옮기기`, onpointerdown: e => tbStartDrag(e, slots, slot),
           onkeydown: e => {
             if (!e.altKey || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
@@ -2909,9 +2918,7 @@ function renderTable() {
             tbDrop(slots, slot, to);
             $('edTable').querySelector(`.tbhandle[data-hid="${CSS.escape(r.ev.id)}"]`)?.focus();
           } }, '⠿'),
-        el('b', {}, far && r.date.slice(0, 4) !== TODAY.slice(0, 4) ? `${r.date.slice(2, 4)}.${md(r.date)}` : md(r.date)), el('small', { class: r.type !== '주일 찬양' ? 'special' : null }, `${DOW[dowOf(r.date)]} · ${typeLabel(r.type)}${r.ev ? '' : ' · 빈 자리'}`),
-        r.ev && tbSaved.has(r.ev.id) && el('span', { class: 'tbsaved' }, '저장됨 ✓')),
-      el('div', { class: 'tbtitle', role: 'cell' }, input(r, 'title', '찬양 제목')),
+        input(r, 'title', '찬양 제목')),
       el('div', { class: 'tbcond', role: 'cell' }, input(r, 'conductor', '지휘', 'conductorList'), names(r, 'conductor')),
       el('div', { class: 'tbpian', role: 'cell' }, input(r, 'pianist', '반주', 'pianistList'), names(r, 'pianist')),
       el('div', { class: 'tbv', role: 'cell' }, vid),
@@ -3111,14 +3118,14 @@ function tbStartDrag(e, slots, from) {
   const move = ev => {
     const y = ev.clientY + scrollY;
     if (!moving) { if (Math.abs(y - sy) < 6) return; moving = true; me.classList.add('dragging'); }
-    me.style.transform = `translateY(${y - sy}px)`;
+    me.style.setProperty('--dy', `${y - sy}px`); // 날짜·⋯ 칸은 그대로, 곡 칸만 움직임
     const i = spans.findIndex(([t, b]) => y >= t && y < b);
     if (i >= 0 && i !== to) { els[to].classList.remove('over'); to = i; if (to !== from) els[to].classList.add('over'); }
     if (ev.clientY < 70) scrollBy(0, -14); else if (ev.clientY > innerHeight - 70) scrollBy(0, 14);
   };
   const end = () => {
     removeEventListener('pointermove', move); removeEventListener('pointerup', end); removeEventListener('pointercancel', end);
-    me.style.transform = ''; me.classList.remove('dragging'); els[to].classList.remove('over');
+    me.style.removeProperty('--dy'); me.classList.remove('dragging'); els[to].classList.remove('over');
     if (moving && to !== from) tbDrop(slots, from, to);
   };
   addEventListener('pointermove', move);
@@ -3218,10 +3225,21 @@ function linkRow(label, input, opts = {}) {
   // 라벨과 칸을 이어 주려면 칸마다 고유 이름이 있어야 함 (집회 창처럼 이름 없이 만든 칸도 챙김)
   if (!input.id) input.id = 'lr' + (linkRow.n = (linkRow.n || 0) + 1);
   if (opts.wide) input.setAttribute('aria-label', label); // 라벨을 따로 두지 않는 줄
+  // ▶ 단추: 유튜브 링크가 있으면 썸네일로 보여 줌
+  const play = el('button', { type: 'button', class: 'iconbtn', title: `${label} 들어 보기`, 'aria-label': `${label} 들어 보기`, onclick: () => previewLink(box, input, label) }, '▶');
+  const thumb = () => {
+    const yt = youtube(safeUrl(input.value));
+    play.classList.toggle('thumb', !!yt);
+    play.replaceChildren(...(yt ? [el('img', { src: `https://i.ytimg.com/vi/${yt.id}/mqdefault.jpg`, alt: '', loading: 'lazy' }), el('span', { 'aria-hidden': 'true' }, '▶')] : ['▶']));
+  };
+  input.addEventListener('input', thumb);
+  // 칸 값을 코드로 넣는 곳(창 열기·자동 채우기·검색 추가·다시 시도)이 여러 곳이라, 값이 바뀌면 여기서 한 번에 썸네일을 맞춤
+  const v = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+  Object.defineProperty(input, 'value', { configurable: true, get() { return v.get.call(this); }, set(x) { v.set.call(this, x); thumb(); } });
   return el('div', { class: 'partrow' + (opts.wide ? ' liverow' : '') },
     opts.wide ? null : el('label', { for: input.id }, opts.label2 || label),
     input,
-    el('button', { type: 'button', class: 'iconbtn', title: `${label} 들어 보기`, 'aria-label': `${label} 들어 보기`, onclick: () => previewLink(box, input, label) }, '▶'),
+    play,
     el('button', { type: 'button', class: 'iconbtn', title: `${label} 유튜브에서 찾기`, 'aria-label': `${label} 유튜브에서 찾기`, onclick: () => openYtSearch(input, { label, part: opts.part, song: opts.song?.() }) }, '🔍'),
     box);
 }
