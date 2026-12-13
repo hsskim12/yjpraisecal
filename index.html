@@ -1000,13 +1000,14 @@
   .tbsec { padding: 18px 14px 6px; border-top: 1px solid var(--line); font-size: 16px; font-weight: 700; }
   /* B안: 편집 화면 = 왼쪽 남색 메뉴 + 표 (휴대폰은 위 가로 메뉴) */
   body:has(#editorView:not([hidden])) main.wrap { max-width: 1240px; }
-  .edgrid { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 20px; align-items: start; }
-  #edNav { position: sticky; top: 12px; display: flex; flex-direction: column; gap: 4px; padding: 10px; border-radius: 14px; background: var(--dark); }
-  #edNav button { min-height: 44px; padding: 0 14px; border: 0; border-radius: 10px; background: none; color: rgb(255 255 255 / .82); font: inherit; font-size: 15px; font-weight: 600; text-align: left; white-space: nowrap; cursor: pointer; transition: background .15s; }
+  .edgrid { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 12px; align-items: start; }
+  #edNav { position: sticky; top: 12px; display: flex; flex-direction: column; gap: 4px; padding: 6px; border-radius: 14px; background: var(--dark); }
+  #edBody { container: edbody / inline-size; }
+  #edNav button { min-height: 44px; padding: 0 10px; border: 0; border-radius: 10px; background: none; color: rgb(255 255 255 / .82); font: inherit; font-size: 15px; font-weight: 600; text-align: left; white-space: nowrap; cursor: pointer; transition: background .15s; }
   #edNav button[aria-current="page"], #edNav button[aria-expanded="true"] { background: rgb(255 255 255 / .16); color: #fff; }
   #edNav [data-pane="men"] { margin-bottom: 8px; }
   #edNav #logoutBtn { margin-top: 8px; color: rgb(255 255 255 / .6); }
-  #edNav #pushCount { margin: 8px 14px 0; color: rgb(255 255 255 / .6); font-size: 13px; }
+  #edNav #pushCount { width: 0; min-width: calc(100% - 20px); margin: 8px 10px 0; color: rgb(255 255 255 / .6); font-size: 13px; }
   @media (hover: hover) { #edNav button:hover { background: rgb(255 255 255 / .1); color: #fff; } }
   #edHelp { padding: 4px 14px 12px; border-radius: 12px; background: #fff; }
   @media (max-width: 720px) {
@@ -1024,8 +1025,8 @@
   .tbrow.over :is(.tbtitle, .tbcond, .tbpian, .tbv) { outline: 2px dashed var(--accent); outline-offset: 2px; border-radius: 10px; }
   dialog.sheet { width: min(420px, calc(100% - 24px)); }
   @media (max-width: 720px) { dialog.sheet { margin: auto 0 0; width: 100%; max-width: 100%; border-radius: 18px 18px 0 0; } }
-  /* 좁은 화면: 표 → 주마다 카드 (같은 칸·같은 기능) */
-  @media (max-width: 720px) {
+  /* 표 자리가 좁으면(휴대폰·태블릿 세로·큰 글자): 표 → 주마다 카드 (같은 칸·같은 기능) */
+  @container edbody (max-width: 640px) {
     .tbl { background: none; padding: 0; display: grid; gap: 12px; }
     .tbrow.tbhead { display: none; }
     .tbrow { grid-template-columns: 28px minmax(0, 1fr) minmax(0, 1fr) 44px; grid-template-areas: "grip date date act" "title title title title" "cond cond pian pian" "vid vid vid vid"; align-items: start; background: #fff; border-radius: 14px; border-top: 0; padding: 14px; }
@@ -1042,6 +1043,8 @@
     .tbadd input { flex: 1; }
     .tbrow input { min-height: 48px; }
     .tbbar .btn { flex: 1; }
+  }
+  @media (max-width: 720px) {
     /* 수정 창: 휴대폰은 화면 가득, [취소][저장]은 아래 고정, 입력칸 48px·글자 16px(확대 방지) */
     #dlg { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; border-radius: 0; zoom: calc(1 / var(--z, 1)); }
     #dlg > form { min-height: 100%; box-sizing: border-box; display: flex; flex-direction: column; padding-bottom: 0; }
@@ -1225,10 +1228,10 @@
     <div class="edgrid">
     <nav id="edNav" aria-label="편집 메뉴">
       <button type="button" data-pane="up" aria-current="page">곡 일정</button>
-      <button type="button" data-pane="past">지난 일정</button>
+      <button type="button" data-pane="past">지난일정</button>
       <button type="button" data-pane="men">남성중창</button>
       <button type="button" id="noticeBtn">공지사항</button>
-      <button type="button" id="rosterBtn">대원 명단</button>
+      <button type="button" id="rosterBtn">대원명단</button>
       <button type="button" id="helpBtn" aria-expanded="false" aria-controls="edHelp">도움말</button>
       <p id="pushCount" hidden></p>
       <button type="button" id="logoutBtn">로그아웃</button>
