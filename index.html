@@ -404,58 +404,18 @@
   .btn:disabled { opacity: .6; cursor: default; }
   .btn.primary { background: var(--navy); border-color: var(--navy); color: #fff; }
   .btn.danger { color: var(--danger); }
-  #edList > * + * { margin-top: 8px; }
-  #edList > .monthsep { margin: 18px 0 2px; }
-  #edList > .monthsep:first-child { margin-top: 4px; }
-  .eddate { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px 0; border-radius: 10px; background: var(--navy-soft); text-align: center; }
-  .eddate strong { font-size: 20px; line-height: 1.15; color: var(--navy); }
-  .eddate small { font-size: 15px; line-height: 1.3; color: color-mix(in oklab, var(--muted), var(--ink) 35%); } /* 연한 남색 바탕에서도 4.5:1 넘게 */
-  .eddate .kind { font-weight: 700; color: var(--navy); word-break: keep-all; }
-  .eddate { min-width: 0; } .eddate .kind.long { max-width: 100%; padding: 0 4px; box-sizing: border-box; font-size: 12px; line-height: 1.25; word-break: normal; overflow-wrap: anywhere; } /* 직접 적은 긴 구분은 칸 안에서 줄바꿈 (2026-12-13 사용자) */
-  .eddate.special { background: var(--accent-soft); }            /* 특별집회 등 주일이 아닌 일정 */
-  .eddate.special strong, .eddate.special small { color: var(--accent-dark); }
-  .edinfo { flex: 1; min-width: 0; }
-  .edinfo b { display: block; font-size: 17px; line-height: 1.35; word-break: keep-all; overflow-wrap: anywhere; }
-  .edpeople { font-size: 15px; color: var(--muted); margin-top: 1px; }
-  .edpeople .missing { color: #a7616c; }              /* 비어 있는 지휘·반주 */
-  .reslot.past .edpeople .missing { color: #8a4550; }  /* 회색 바탕(지난 일정)에서도 4.5:1 */
   .checkrow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: -4px 0 12px; font-size: 15px; font-weight: 600; }
   .checkrow b { white-space: nowrap; font-weight: 600; }
   .checkrow .hint, .checkrow .pushwhen { flex-basis: 100%; padding-left: 32px; }
   .pushwhen { color: var(--accent-dark); font-weight: 700; }
   .checkrow input { width: 24px; height: 24px; margin: 0; }
   input[readonly] { background: var(--surface-sunken); }
-  /* 편집 목록: 항목별 입력 여부 (칠해짐 = 입력됨, 점선 = 비어 있음) */
-  .edtags { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 6px; }
-  .edtags .edtag { font-size: 15px; line-height: 1.5; padding: 0 7px; border-radius: 6px; border: 1px solid transparent; background: var(--navy-soft); color: var(--navy); font-weight: 600; }
-  .edtags .edtag.off { background: #fff; color: #707780; border: 1px dashed #cfd6e0; font-weight: 400; }
-  .edtags .edtag.part { background: var(--warn-bg); color: var(--ink); border-color: var(--warn-line); } /* 일부만 입력됨 */
   /* 방금 저장한 줄 */
-  .card.justsaved, .rrow.justsaved, .reslot.justsaved .recard { box-shadow: 0 0 0 3px var(--accent); }
-  .pasthead { margin: 28px 0 4px; font-size: 17px; }
+  .card.justsaved, .rrow.justsaved { box-shadow: 0 0 0 3px var(--accent); }
+  .tbrow.justsaved { box-shadow: inset 0 0 0 3px var(--accent); }
   #edSearchSummary { margin: -8px 0 10px; }
   .edbtns { display: flex; gap: 6px; flex-shrink: 0; }
-  /* 순서 바꾸기 */
-  /* 곡을 옮기거나 골랐을 때 화면 아래에 뜨는 막대 (목록이 밀리지 않게 아래에 고정) */
-  .reactions { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; padding: 10px max(16px, calc((100% - 728px) / 2)) calc(10px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -4px 16px rgb(0 0 0 / .08); }
-  .reactions .summary { margin-right: auto; font-size: 15px; color: var(--ink); }
-  #edBody:has(#reBar:not([hidden])) #edList { padding-bottom: 80px; } /* 막대가 마지막 줄을 가리지 않게 */
-  .reslot { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 8px; }
-  .reslot.past .recard { background: var(--surface-sunken); } /* 지난 일정: 흐리게 하지 않고 바탕만 달리 (글자 대비 유지) */
-  .recard { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 60px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px 8px 6px; cursor: grab; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
-  .recard.static { cursor: default; padding-left: 12px; }
-  .recard.empty { width: 100%; min-height: 48px; justify-content: center; border-style: dashed; color: var(--muted); font-size: 15px; cursor: pointer; }
-  @media (hover: hover) { .recard.empty:hover { border-color: var(--navy); color: var(--navy); background: var(--navy-soft); } }
-  .recard.dragging { position: relative; z-index: 5; box-shadow: 0 8px 20px rgb(0 0 0 / .2); cursor: grabbing; }
-  .reslot.over .recard:not(.dragging) { outline: 2px dashed var(--accent); outline-offset: 2px; }
-  .reslot.moved .recard { background: var(--warn-bg); border-color: var(--warn-line); }
-  .reslot.selected .recard { background: color-mix(in oklab, var(--navy-soft), var(--navy) 10%); border-color: var(--navy); box-shadow: inset 4px 0 0 var(--navy); } /* 고른 곡 */
   .linkbtn { border: 0; background: none; padding: 8px 4px; margin: -8px 0; color: var(--navy); font-size: 15px; font-weight: 600; text-decoration: underline; } /* 누르는 높이 36px, 줄 높이는 그대로 */
-  /* 잡는 손잡이 — 마우스로는 끌고, 키보드로는 Alt+↑/↓로 옮김 */
-  .recard .handle { border: 0; background: none; font-size: 22px; line-height: 1; color: var(--muted); width: 44px; height: 44px; padding: 0; touch-action: none; cursor: grab; flex-shrink: 0; }
-  .recard .handle[aria-pressed="true"] { color: var(--navy); }
-  .recard.empty:disabled { opacity: .5; cursor: default; }
-  .movednote { color: #8a5f00; font-weight: 700; }   /* 옮긴 곡의 원래 날짜 */
   .edbtns .btn { min-height: 40px; padding: 6px 11px; font-size: 15px; }
   .edbtns .btn.danger { margin-left: 8px; } /* 복제 옆에 붙어 잘못 누르지 않게 */
 
@@ -647,9 +607,6 @@
     .brand { padding-top: 4px; }
     .brand b { font-size: 20px; line-height: 24px; white-space: nowrap; }
     .topnav .btn { padding: 8px 10px; font-size: 15px; }
-    /* 편집: ⠿ 와 곡 정보를 같은 줄에 */
-    .recard .edinfo { flex: 1 1 0 !important; min-width: 0; }
-    .recard .edbtns { flex: 1 0 100%; justify-content: flex-end; } /* [수정][복제][삭제]는 아랫줄 오른쪽 */
     /* 링크 줄: 이름은 위 줄, 칸은 아래 줄에 넓게 */
     .partrow:not(.liverow) { grid-template-columns: minmax(0, 1fr) auto auto; row-gap: 4px; }
     .partrow:not(.liverow) > label { grid-column: 1 / -1; }
@@ -662,11 +619,6 @@
     .rthumb { width: 144px; } /* 폴드 접은 화면에서 작다는 요청으로 96 → 144px (1.5배) */
     .rrow.live .rthumb { width: 192px; } /* 실황은 그대로 */
     .rrow .edbtns { flex: 0 0 100%; justify-content: flex-end; }
-    /* 편집 목록: 입력 표시를 넓게 쓰고 버튼은 아래 오른쪽으로 */
-    .reslot { grid-template-columns: 56px minmax(0, 1fr); gap: 6px; }
-    .recard { flex-wrap: wrap; gap: 6px 8px; }
-    .recard .edinfo { flex: 1 1 calc(100% - 34px); }
-    .recard .edbtns { margin-left: auto; }
     /* 파트 링크 줄: 링크 칸을 넓게 */
     .partrow { grid-template-columns: 50px 1fr auto auto; gap: 6px; }
     .partrow .iconbtn { width: 42px; height: 42px; }
@@ -991,9 +943,6 @@
   .partrows > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--navy); font-weight: 600; font-size: 15px; }
   .partrows[open] > summary { margin-bottom: 6px; }
   /* 편집 보기 전환 [표 | 목록] */
-  .edview { display: inline-flex; gap: 2px; padding: 3px; border-radius: 10px; background: #e4e7ec; margin: 4px 0 12px; }
-  .edview button { min-height: 40px; padding: 0 16px; border: 0; border-radius: 8px; background: none; color: #46536a; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
-  .edview button[aria-pressed="true"] { background: #fff; color: var(--ink); font-weight: 700; box-shadow: 0 1px 2px rgb(16 24 40 / .12); }
   /* 표 */
   .tbnav { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
   .tbnav .btn { width: 44px; min-height: 44px; padding: 0; font-size: 18px; }
@@ -1015,7 +964,7 @@
   .ytswap { min-height: 40px; }
   .tbrow.empty input { border-style: dashed; background: transparent; }
   .tbdate b { display: block; font-size: 16px; }
-  .tbdate small { color: var(--red); font-size: 13px; } .tbdate small.special { color: var(--navy); }
+  .tbdate small { color: var(--red); font-size: 13px; min-width: 0; overflow-wrap: anywhere; } .tbdate small.special { color: var(--navy); }
   .tbrow input { width: 100%; box-sizing: border-box; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-size: 16px; color: var(--navy); background: #fff; }
   .tbrow input.dirty { border: 2px solid #d4a72c; }
   .tbvid { width: 100%; min-height: 40px; padding: 0 10px; border: 0; border-radius: 8px; background: none; box-shadow: inset 0 0 0 1px var(--line); color: var(--muted); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
@@ -1046,6 +995,11 @@
   .tbmove { display: flex; gap: 8px; padding: 0 12px 8px; }
   .tbmove input { flex: 1; min-height: 44px; padding: 0 8px; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-size: 16px; }
   .tbclose { width: 100%; margin-top: 8px; min-height: 44px; }
+  .tbsec { padding: 18px 14px 6px; border-top: 1px solid var(--line); font-size: 16px; font-weight: 700; }
+  .tbdate { position: relative; }
+  .tbhandle { float: left; width: 28px; height: 44px; margin: -4px 2px 0 0; padding: 0; border: 0; background: none; color: var(--muted); font-size: 20px; line-height: 1; touch-action: none; cursor: grab; }
+  .tbrow.dragging { position: relative; z-index: 5; background: #fff; box-shadow: 0 8px 20px rgb(0 0 0 / .2); cursor: grabbing; }
+  .tbrow.over { outline: 2px dashed var(--accent); outline-offset: -2px; }
   dialog.sheet { width: min(420px, calc(100% - 24px)); }
   @media (max-width: 720px) { dialog.sheet { margin: auto 0 0; width: 100%; max-width: 100%; border-radius: 18px 18px 0 0; } }
   /* 좁은 화면: 표 → 주마다 카드 (같은 칸·같은 기능) */
@@ -1251,10 +1205,10 @@
       <details class="help">
         <summary>도움말 — 편집·순서 바꾸기 방법</summary>
         <p>저장하거나 삭제하면 사이트에 바로 반영됩니다. 삭제한 뒤 잠깐 뜨는 [되돌리기]로 살릴 수 있어요.
-          영상·악보 표시에서 색이 칠해진 것은 입력됨, 노란색은 일부만 입력됨, 점선은 비어 있음입니다.</p>
-        <p><b>순서 바꾸기:</b> 날짜는 그대로 두고 곡만 끌어서 다른 날짜에 놓으세요 (휴대폰은 ⠿를 잡고). 곡이 있는 날짜에 놓으면 사이의 곡들이 한 칸씩 밀립니다.
-          여러 곡은 한 번씩 눌러 파란색으로 고른 뒤 함께 끌면 됩니다. 옮긴 뒤 [저장]을 눌러야 반영돼요.</p>
-        <p><b>키보드로 옮기기:</b> Tab으로 ⠿까지 간 뒤 <b>Alt+↑ / Alt+↓</b>로 한 칸씩 옮기고, <b>스페이스</b>로 고르거나 풀 수 있습니다.</p>
+          영상 칸의 숫자는 입력된 파트 영상 수입니다.</p>
+        <p><b>순서 바꾸기:</b> 표 줄의 ⠿를 잡고 다른 날짜 줄에 끌어 놓으세요. 곡이 있는 날짜에 놓으면 사이의 곡들이 한 칸씩 밀립니다.
+          옮기면 바로 저장되고(알림은 안 감), 잠깐 뜨는 [되돌리기]로 원래대로 돌릴 수 있어요. 줄의 ⋯ 메뉴에서 [다른 날로 옮기기]·[한 주씩 밀기]도 됩니다.</p>
+        <p><b>키보드로 옮기기:</b> Tab으로 ⠿까지 간 뒤 <b>Alt+↑ / Alt+↓</b>로 한 칸씩 옮길 수 있습니다.</p>
       </details>
       <button type="button" class="btn logout" id="logoutBtn">로그아웃</button>
       </div>
@@ -1266,26 +1220,11 @@
         <button type="button" class="btn" id="rosterBtn">대원 명단</button>
         <button type="button" class="btn" id="pastBtn" hidden></button>
       </div>
-      <!-- [표 | 목록] — 표: 앞으로 8주를 한 번에 적기 (2026-11-06 시안 ①②), 목록: 끌어 옮기기·지난 일정·검색 -->
-      <div class="edview" role="group" aria-label="편집 보기">
-        <button type="button" data-v="table">표</button>
-        <button type="button" data-v="list">목록 · 순서 바꾸기</button>
-      </div>
-      <div id="edTable" hidden></div>
       <p class="edwarn" id="tbdWarn" hidden></p>
-      <p class="hint edtip" id="dragTip" hidden>곡 순서를 바꾸려면 곡 카드의 <b>⠿</b>를 손가락으로 잡고 다른 날짜로 끌어 놓으세요. <button type="button" class="linkbtn" id="dragTipClose">알겠습니다</button></p>
+      <p class="hint edtip" id="dragTip" hidden>곡 순서를 바꾸려면 표 줄의 <b>⠿</b>를 손가락으로 잡고 다른 날짜 줄에 끌어 놓으세요. <button type="button" class="linkbtn" id="dragTipClose">알겠습니다</button></p>
       <p class="hint" id="pushCount" hidden></p>
       <p class="edwarn" id="backupWarn" role="status" hidden></p>
       <section class="rsvpadmin" id="rsvpAdmin" hidden></section>
-      <!-- 곡을 옮기거나 골랐을 때만 나타나는 막대 -->
-      <div class="reactions" id="reBar" hidden>
-        <span class="summary" id="reSummary" role="status"></span>
-        <button type="button" class="btn" id="reUp" aria-label="고른 곡 한 칸 위로">▲ 위로</button>
-        <button type="button" class="btn" id="reDown" aria-label="고른 곡 한 칸 아래로">▼ 아래로</button>
-        <button type="button" class="btn" id="reCancel">옮긴 것 취소</button>
-        <label class="pushpick" id="rePushRow" hidden><input type="checkbox" id="rePushChk"> 알림 보내기</label>
-        <button type="button" class="btn primary" id="reSave">저장</button>
-      </div>
       <div class="searchrow">
         <span class="glass" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -1296,7 +1235,7 @@
         <button type="button" class="clearbtn" id="edSearchClear" aria-label="검색어 지우기" title="검색어 지우기" hidden>✕</button>
       </div>
       <p class="summary" id="edSearchSummary" hidden></p>
-      <div id="edList"></div>
+      <div id="edTable"></div>
       <div class="tbbar" id="tbBar" hidden>
         <span id="tbCount"></span>
         <button type="button" class="btn primary" id="tbNotify">알림 보내기</button>
@@ -2858,39 +2797,13 @@ function mutate(body, applyNow, okMsg, undo, reopen) {
   sent.then(res => { settle(op, res); flash(okMsg + pushNote(res.push), false, undo); },
     err => { settle(op); handleErr(err, reopen); });
 }
-// 저장이 끝나기 전에 창을 닫으려 하면 한 번 물어봄 (옮겨 놓고 저장 안 한 순서도)
-addEventListener('beforeunload', e => { if (ops.length || pending() || tbEdits.size) e.preventDefault(); });
+// 저장이 끝나기 전이나 표에 아직 저장 안 한 칸이 있을 때 창을 닫으려 하면 한 번 물어봄
+addEventListener('beforeunload', e => { if (ops.length || tbEdits.size) e.preventDefault(); });
 
 // 저장 응답에 붙어 온 알림 결과 (Code.gs notify_)
 const pushNote = p => !p ? '' : p.queued ? ' 알림은 아침 8시에 보냅니다.' : p.ok ? ` 알림을 ${p.sent}대에 보냈습니다.` : ' 알림은 보내지 못했습니다.';
 
-/* ===== 편집 목록 (순서 바꾸기 포함) =====
-   오늘 이후 일정의 날짜(구분 포함)는 고정된 자리이고, 곡 내용만 끌어서 옮김.
-   빈 주일도 자리로 보여 주고 거기서 바로 추가. 옮긴 뒤에는 [저장]을 눌러야 반영 */
-let board = null;         // { slots: [{date, type, id}], contents: [곡 내용 | null] } — 옮긴 뒤 저장 전까지 유지
-const sel = new Set();    // 눌러서 고른 곡 (원래 일정 id)
-let dragged = false;      // 끌기 직후의 클릭은 고르기로 치지 않음
 const CONTENT_KEYS = ['title', 'conductor', 'pianist', 'parts', 'scores', 'refs', 'note', 'live'];
-
-function buildBoard() {
-  const up = events.filter(e => e.date >= TODAY && !isMen(e)); // 자리의 구분이 곡에 입혀지므로 남성중창이 섞이면 옮길 때 주일 곡과 구분이 뒤바뀜 (남성중창은 목록 아래 고정 줄로)
-  const last = up.length ? up[up.length - 1].date : TODAY;
-  const end = dayKey(utc(last) + 14 * 864e5); // 맨 뒤로 밀 수 있게 마지막 일정 뒤 2주까지
-  const taken = new Set(up.map(e => e.date)); // 곡이 하나라도 있는 주일은 빈 자리를 따로 만들지 않음
-  const slots = up.map(e => ({ date: e.date, type: typeOf(e), id: e.id }));
-  for (let d = nextSunday(); d <= end; d = dayKey(utc(d) + 7 * 864e5)) {
-    if (!taken.has(d)) slots.push({ date: d, type: '주일 찬양', id: null });
-  }
-  slots.sort((a, b) => a.date.localeCompare(b.date));
-  const byId = Object.fromEntries(up.map(e => [e.id, e]));
-  return {
-    slots,
-    contents: slots.map(s => s.id ? { ...Object.fromEntries(CONTENT_KEYS.map(k => [k, byId[s.id][k]])), srcId: s.id, fromDate: s.date } : null),
-  };
-}
-
-const reChanged = () => board.slots.filter((s, i) => (board.contents[i]?.srcId || null) !== s.id);
-const pending = () => !!board && reChanged().length > 0;
 
 const md = key => `${+key.slice(5, 7)}/${+key.slice(8, 10)}`;
 // 방금 저장한 줄: 화면 가운데로 가져와 잠깐 테두리로 표시 (서버 답을 받아 다시 그려도 유지)
@@ -2903,85 +2816,10 @@ function markSaved(id) {
   clearTimeout(markSaved.t);
   markSaved.t = setTimeout(() => document.querySelectorAll('.justsaved').forEach(x => x.classList.remove('justsaved')), 2500);
 }
-const dateBox = (date, type) => el('div', { class: 'eddate' + (type !== '주일 찬양' ? ' special' : '') },
-  el('strong', {}, md(date)), el('small', {}, `(${DOW[dowOf(date)]})`), el('small', { class: 'kind' + (typeLabel(type).length >= 5 ? ' long' : '') }, typeLabel(type)));
-const person = (label, name) => el('span', { class: name ? '' : 'missing' }, `${label} ${name || '없음'}`);
-const edInfo = (c, note) => el('div', { class: 'edinfo' },
-  el('b', {}, c.title),
-  el('div', { class: 'edpeople' }, person('지휘', c.conductor), ' · ', person('반주', c.pianist), note && el('span', { class: 'movednote' }, ` · ${note}`)),
-  edTags(c));
-const edBtns = (ev, locked) => el('div', { class: 'edbtns' },
-  el('button', { type: 'button', class: 'btn', disabled: locked || null, onclick: () => openForm(ev) }, '수정'),
-  el('button', { type: 'button', class: 'btn', disabled: locked || null, onclick: () => openForm(ev, true) }, '복제'),
-  el('button', { type: 'button', class: 'btn danger', disabled: locked || null, onclick: () => removeEvent(ev) }, '삭제'));
-
-let lastPointer = 'mouse'; // 마지막으로 누른 방식 (mouse / touch / pen)
-function slotRow(i, locked) {
-  const s = board.slots[i], c = board.contents[i];
-  if (!c) {
-    return el('div', { class: 'reslot' }, dateBox(s.date, s.type),
-      el('button', { type: 'button', class: 'recard empty', disabled: locked || null, onclick: () => openForm(null, false, s) }, '비어 있음 · ＋ 이 날짜에 일정 추가'));
-  }
-  const moved = c.srcId !== s.id;
-  const ev = events.find(e => e.id === c.srcId);
-  return el('div', { class: 'reslot' + (moved ? ' moved' : '') + (sel.has(c.srcId) ? ' selected' : '') + (justSaved(c.srcId) ? ' justsaved' : ''), 'data-id': c.srcId },
-    dateBox(s.date, s.type),
-    el('div', {
-      class: 'recard', onpointerdown: e => { lastPointer = e.pointerType; startDrag(e, i); },
-      onclick: e => { // 마우스는 카드 어디든, 손가락은 ⠿를 눌렀을 때만 고르기/풀기
-        if (dragged) { dragged = false; return; }
-        if (e.target.closest('button:not(.handle)')) return;
-        if (lastPointer !== 'mouse' && !e.target.closest('.handle')) return;
-        sel.has(c.srcId) ? sel.delete(c.srcId) : sel.add(c.srcId);
-        renderEditor();
-      },
-    },
-      el('button', {
-        type: 'button', class: 'handle', 'aria-pressed': String(sel.has(c.srcId)),
-        title: '끌어서 옮기기 (키보드는 Alt+↑/↓, 스페이스로 고르기)',
-        'aria-label': `${c.title} 옮기기`,
-        onkeydown: e => moveByKey(e, i),
-      }, '⠿'),
-      edInfo({ ...c, type: s.type }, moved && `원래 ${md(c.fromDate)}`), // 곡 내용(c)에는 구분이 없음 — 파트 칸 수를 자리의 구분으로 셈
-      ev && edBtns(ev, locked)));
-}
-
-// 마우스 없이도 옮길 수 있게: Alt+↑/↓는 한 칸 이동, 스페이스·엔터는 고르기/풀기
-function moveByKey(e, i) {
-  const refocus = k => $('edList').querySelectorAll('.reslot:not(.fixed)')[k]?.querySelector('.handle')?.focus();
-  if (e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
-    const to = i + (e.key === 'ArrowUp' ? -1 : 1);
-    if (to < 0 || to >= board.slots.length) return;
-    e.preventDefault();
-    moveContent(i, to);
-    refocus(to);
-  } else if (e.key === ' ' || e.key === 'Enter') {
-    e.preventDefault();
-    const id = board.contents[i].srcId;
-    sel.has(id) ? sel.delete(id) : sel.add(id);
-    renderEditor();
-    refocus(i);
-  }
-}
-
-// 옮길 수 없는 줄 (지난 일정·검색 결과): 날짜 상자 + 내용 + [수정][복제][삭제]
-const staticRow = (ev, locked) => el('div', { class: 'reslot fixed' + (ev.date < TODAY ? ' past' : '') + (justSaved(ev.id) ? ' justsaved' : ''), 'data-id': ev.id },
-  dateBox(ev.date, typeOf(ev)), el('div', { class: 'recard static' }, edInfo(ev), edBtns(ev, locked)));
-
-// 줄 목록 사이사이에 월(해가 바뀌면 연도도) 구분선을 넣음
-const withMonths = (items, rowOf) => items.flatMap((it, k) => {
-  const month = it.date.slice(0, 7), prev = items[k - 1]?.date;
-  const sep = !prev || month !== prev.slice(0, 7)
-    ? [el('h2', { class: 'monthsep' }, `${!prev || month.slice(0, 4) !== prev.slice(0, 4) ? yearLabel(month.slice(0, 4)) + ' ' : ''}${+month.slice(5)}월`)] : [];
-  return [...sep, rowOf(it)];
-});
-
 let edQuery = ''; // 편집 화면 검색어
 
 /* ===== 표 보기 (2026-11-06, 2026-12-13 자동 저장): 앞으로 8주를 한 줄씩 — 칸에 적고 줄 밖으로 나가거나 Enter를 누르면 그 줄만 저장(알림 없음).
    제목을 적으면 파트 영상을 찾아 줄 아래에 미리 보기 → [모두 넣기]. 알림은 아래 막대 [알림 보내기]를 눌렀을 때만 */
-const EDVIEW_KEY = 'choir-edview';
-let edView = lsGet(EDVIEW_KEY) === 'list' ? 'list' : 'table';
 let tbOff = 0;                 // 8주 단위로 앞뒤 이동
 const tbEdits = new Map();     // 줄 key → { title, conductor, pianist } (아직 저장 안 한 칸)
 const tbSaved = new Set();     // 이번에 저장한 일정 id ('저장됨 ✓')
@@ -2996,7 +2834,7 @@ function tbRows() {
   const evs = pubEvents().filter(e => e.date >= start && e.date <= end), taken = new Set(evs.map(e => e.date));
   const rows = evs.map(ev => ({ date: ev.date, type: typeOf(ev), ev }));
   for (let d = start; d <= end; d = dayKey(utc(d) + 7 * 864e5)) if (!taken.has(d)) rows.push({ date: d, type: tbExtra.get(d) || '주일 찬양', ev: null });
-  tbExtra.forEach((type, d) => { if (d >= start && d <= end && (taken.has(d) || dowOf(d) !== 0)) rows.push({ date: d, type, ev: null }); });
+  tbExtra.forEach((type, d) => { if (d >= start && d <= end && (taken.has(d) || dowOf(d) !== 0)) rows.push({ date: d, type, ev: null, extra: true }); });
   return { start, end, rows: rows.sort((a, b) => a.date.localeCompare(b.date) || (a.ev ? 0 : 1) - (b.ev ? 0 : 1)) };
 }
 const tbVal = (r, k) => { const e = tbEdits.get(tbKey(r)); return e && k in e ? e[k] : (r.ev?.[k] || ''); };
@@ -3010,7 +2848,7 @@ function tbDirty(inp, key, f) {
   inp.closest('.tbrow').classList.toggle('dirty', tbEdits.has(key));
 }
 function tbBarUpdate() {
-  $('tbBar').hidden = edView !== 'table' || !tbChanged.size;
+  $('tbBar').hidden = !tbChanged.size;
   $('tbCount').textContent = `${tbChanged.size}곡 바뀜 · 알림 안 보냄`;
 }
 const tbFoundKey = (date, title) => `${date}|${normTitle(title)}`;
@@ -3024,7 +2862,7 @@ function renderTable() {
   fillNameLists();
   const a = document.activeElement, keep = a?.dataset?.tk && [tbAlias.get(a.dataset.tk) || a.dataset.tk, a.dataset.f, a.selectionStart];
   tbAlias.clear();
-  const head = el('div', { class: 'tbnav' },
+  const head = edQuery ? '' : el('div', { class: 'tbnav' },
     el('button', { type: 'button', class: 'btn', 'aria-label': '앞 8주', onclick: () => { tbOff--; renderTable(); } }, '‹'),
     el('b', {}, `${fmtDate(start)} – ${fmtDate(end)}`),
     el('button', { type: 'button', class: 'btn', 'aria-label': '다음 8주', onclick: () => { tbOff++; renderTable(); } }, '›'),
@@ -3049,16 +2887,29 @@ function renderTable() {
       i.value = n; tbSet(r, f, n); tbDirty(i, tbKey(r), f);
       e.target.parentNode.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === e.target)));
     } }, n)));
-  const body = rows.flatMap(r => {
+  const slots = rows.filter(r => !r.extra); // 끌어 옮길 수 있는 자리 (빈 주일 포함, ⋯·다른 날로 만든 빈 줄은 빼고)
+  const rowOf = (r, slot, far) => {
     const key = tbKey(r), n = PARTS.filter(p => safeUrl(r.ev?.parts?.[p])).length;
     const vid = el('button', { type: 'button', class: 'tbvid' + (n ? ' on' : ''), onpointerdown: keepFocus, onclick: () => tbOpen(r) },
       n ? `영상 ${n}/${PARTS.length} ›` : r.ev ? '영상 추가 ›' : '자세히 ›');
-    const row = el('div', { class: 'tbrow' + (r.ev ? '' : ' empty') + (tbEdits.has(key) ? ' dirty' : ''), role: 'row', 'data-k': key,
+    const row = el('div', { class: 'tbrow' + (r.ev ? '' : ' empty') + (tbEdits.has(key) ? ' dirty' : '') + (r.ev && justSaved(r.ev.id) ? ' justsaved' : ''),
+      role: 'row', 'data-k': key, 'data-id': r.ev?.id, 'data-slot': slot >= 0 ? slot : null,
       onfocusout: () => setTimeout(() => { // 초점이 같은 줄 안에 있으면 저장하지 않음 (다시 그려진 줄도 key로 찾음)
         const now = $('edTable').querySelector(`.tbrow[data-k="${CSS.escape(key)}"]`);
         if (!now?.contains(document.activeElement)) tbSaveRow(key);
       }) },
-      el('div', { class: 'tbdate', role: 'cell' }, el('b', {}, md(r.date)), el('small', { class: r.type !== '주일 찬양' ? 'special' : null }, `${DOW[dowOf(r.date)]} · ${typeLabel(r.type)}${r.ev ? '' : ' · 빈 자리'}`),
+      el('div', { class: 'tbdate', role: 'cell' },
+        slot >= 0 && r.ev && el('button', { type: 'button', class: 'tbhandle', 'data-hid': r.ev.id, title: '끌어서 다른 날로 옮기기 (키보드는 Alt+↑/↓)',
+          'aria-label': `${md(r.date)} 「${r.ev.title}」 옮기기`, onpointerdown: e => tbStartDrag(e, slots, slot),
+          onkeydown: e => {
+            if (!e.altKey || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
+            e.preventDefault();
+            const to = slot + (e.key === 'ArrowUp' ? -1 : 1);
+            if (to < 0 || to >= slots.length) return;
+            tbDrop(slots, slot, to);
+            $('edTable').querySelector(`.tbhandle[data-hid="${CSS.escape(r.ev.id)}"]`)?.focus();
+          } }, '⠿'),
+        el('b', {}, far && r.date.slice(0, 4) !== TODAY.slice(0, 4) ? `${r.date.slice(2, 4)}.${md(r.date)}` : md(r.date)), el('small', { class: r.type !== '주일 찬양' ? 'special' : null }, `${DOW[dowOf(r.date)]} · ${typeLabel(r.type)}${r.ev ? '' : ' · 빈 자리'}`),
         r.ev && tbSaved.has(r.ev.id) && el('span', { class: 'tbsaved' }, '저장됨 ✓')),
       el('div', { class: 'tbtitle', role: 'cell' }, input(r, 'title', '찬양 제목')),
       el('div', { class: 'tbcond', role: 'cell' }, input(r, 'conductor', '지휘', 'conductorList'), names(r, 'conductor')),
@@ -3068,12 +2919,27 @@ function renderTable() {
         r.ev && el('button', { type: 'button', class: 'btn tbmore', 'aria-label': `${md(r.date)} 더 보기 메뉴`, onpointerdown: keepFocus, onclick: () => tbMenuOpen(r) }, '⋯')));
     const t = tbVal(r, 'title'), f = t && tbFound.get(tbFoundKey(r.date, t));
     return f ? [row, tbFoundBox(r, f)] : [row];
-  });
+  };
+  const evRow = ev => ({ date: ev.date, type: typeOf(ev), ev });
+  const sec = (text, id) => el('div', { class: 'tbsec', role: 'row', id }, el('div', { role: 'cell' }, text));
+  let body;
+  // 검색 중: 지난 일정·남성중창까지 모두에서 찾아 날짜순으로 (옮기기는 없음)
+  if (edQuery) {
+    const q = edQuery.toLowerCase(), found = events.filter(e => [e.title, e.conductor, e.pianist].some(v => String(v || '').toLowerCase().includes(q)));
+    $('edSearchSummary').textContent = found.length ? `"${edQuery}" ${found.length}건 · 지난 일정 포함` : `"${edQuery}"에 맞는 일정이 없습니다. 검색어를 바꾸거나 지워 보세요.`;
+    body = found.flatMap(ev => rowOf(evRow(ev), -1, true));
+  } else {
+    const men = events.filter(e => isMen(e) && e.date >= TODAY), past = showPast ? events.filter(e => e.date < TODAY).reverse() : [];
+    body = [...rows.flatMap(r => rowOf(r, slots.indexOf(r))),
+      ...(men.length ? [sec(`남성중창 ${men.length}곡`), ...men.flatMap(ev => rowOf(evRow(ev), -1, true))] : []),
+      ...(past.length ? [sec(`지난 일정 ${past.length}건 · 최근 것부터`, 'pastHead'), ...past.flatMap(ev => rowOf(evRow(ev), -1, true))] : [])];
+  }
+  $('edSearchSummary').hidden = !edQuery;
   $('edTable').replaceChildren(head,
     el('div', { class: 'tbl', role: 'table', 'aria-label': '앞으로 8주 일정' },
       el('div', { class: 'tbrow tbhead', role: 'row' }, ...['날짜', '찬양 제목', '지휘', '반주', '영상', ''].map(t => el('div', { role: 'columnheader' }, t))),
       ...body),
-    el('p', { class: 'hint' }, '칸에 적고 다른 줄로 넘어가거나 Enter를 누르면 그 줄이 저장됩니다(알림은 안 감). 제목을 적으면 파트 영상을 찾아 줄 아래에 보여 줍니다.'));
+    el('p', { class: 'hint' }, '칸에 적고 다른 줄로 넘어가거나 Enter를 누르면 그 줄이 저장됩니다(알림은 안 감). 제목을 적으면 파트 영상을 찾아 줄 아래에 보여 줍니다. 순서는 ⠿를 끌어 다른 날 줄에 놓으면 바뀝니다.'));
   tbBarUpdate();
   if (keep) { const i = $('edTable').querySelector(`input[data-tk="${CSS.escape(keep[0])}"][data-f="${keep[1]}"]`); if (i) { i.focus(); try { i.setSelectionRange(keep[2], keep[2]); } catch {} } }
 }
@@ -3124,7 +2990,7 @@ async function tbFind(r, raw) {
 }
 // 그 줄만 저장 (알림 없음). addParts: [모두 넣기]로 넣을 파트 영상. moveOn: Enter — 다음 줄 제목 칸으로
 function tbSaveRow(key, addParts, moveOn) {
-  const { rows } = tbRows(), k = rows.findIndex(x => tbKey(x) === key), r = rows[k], e = tbEdits.get(key);
+  const ev0 = events.find(x => x.id === key), r = tbRows().rows.find(x => tbKey(x) === key) || (ev0 && { date: ev0.date, type: typeOf(ev0), ev: ev0 }), e = tbEdits.get(key);
   if (!r || (!e && !addParts)) return;
   const title = tbVal(r, 'title').trim();
   if (!title) { if (r.ev) flash(`${md(r.date)}: 제목을 비울 수 없어요. 곡을 빼려면 ⋯ 메뉴의 [삭제]를 누르세요 (곡이 없으면 '미정').`, true); return; }
@@ -3133,7 +2999,9 @@ function tbSaveRow(key, addParts, moveOn) {
   const ev = { ...(prev ? eventBody(prev) : { date: r.date, type: r.type, parts: {}, scores: [], refs: [], note: '', live: '' }),
     title, conductor: tbVal(r, 'conductor').trim(), pianist: tbVal(r, 'pianist').trim() };
   if (addParts) ev.parts = { ...ev.parts, ...addParts };
-  const saved = { ...(prev || {}), ...ev, id }, next = moveOn && rows[k + 1] && tbKey(rows[k + 1]);
+  let nx = moveOn && $('edTable').querySelector(`.tbrow[data-k="${CSS.escape(key)}"]`)?.nextElementSibling;
+  while (nx && !nx.dataset.k) nx = nx.nextElementSibling;
+  const saved = { ...(prev || {}), ...ev, id }, next = nx?.dataset.k;
   tbEdits.delete(key); tbSaved.add(id); tbChanged.set(id, r.date);
   if (!prev) { tbExtra.delete(r.date); tbAlias.set(key, id); }
   tbBusy.add(id);
@@ -3141,7 +3009,7 @@ function tbSaveRow(key, addParts, moveOn) {
     () => { events = sorted([...events.filter(x => x.id !== id), saved]); },
     `${md(r.date)} 「${title}」 저장했습니다 (알림 안 보냄).`,
     { label: '되돌리기', run: () => tbUndo(id, prev) },
-    () => { edView = 'table'; tbSaved.delete(id); if (e) tbEdits.set(key, e); renderEditor(); });
+    () => { tbSaved.delete(id); if (e) tbEdits.set(key, e); renderEditor(); });
   queue.then(() => tbBusy.delete(id));
   if (next) tbFocus(next);
 }
@@ -3163,7 +3031,7 @@ function tbNotify() {
   mutate({ action: 'save', token, id: last.id, event: eventBody(last), base: last.updated,
     notify: { count: list.length, desc: list.length > 1 ? `${md(list[0].date)} 외 ${list.length - 1}곡` : `${md(last.date)} 「${last.title}」` } },
     () => {}, `바뀐 ${list.length}곡:`, null,
-    () => { edView = 'table'; keep.forEach((d, id) => tbChanged.set(id, d)); renderEditor(); });
+    () => { keep.forEach((d, id) => tbChanged.set(id, d)); renderEditor(); });
 }
 // 영상·자세히: 그 줄을 수정 창으로 (아직 저장 안 한 칸은 창으로 옮김)
 function tbOpen(r) {
@@ -3191,6 +3059,7 @@ function tbMenuOpen(r) {
     el('button', { type: 'button', class: 'tbmi', 'data-act': 'move', onclick: () => { moveRow.hidden = false; $('tbMoveDate').focus(); } }, '다른 날로 옮기기…'),
     moveRow,
     act('shift', '이 곡부터 한 주씩 밀기', () => tbShift(ev)),
+    act('copy', '복제 (같은 내용으로 새 일정)', () => openForm(ev, true)),
     act('detail', '자세히 (악보·참고·실황·메모)', () => tbOpen(r)),
     act('del', '삭제', () => removeEvent(ev), 'danger'),
     el('button', { type: 'button', class: 'btn tbclose', onclick: () => d.close() }, '닫기'));
@@ -3205,17 +3074,56 @@ function tbMove(ev, to) {
 }
 // 이 곡부터 같은 구분 곡을 빈 자리가 나올 때까지 한 칸씩 (주일은 한 주, 집회는 하루)
 function tbShift(ev) {
-  const moved = shiftChain(ev.date, typeOf(ev)), ids = new Set(moved.map(m => m.id)), before = events.filter(e => ids.has(e.id));
-  if (!confirm(`한 칸씩 밀까요?\n${moved.slice(0, 6).map(m => `· 「${m.title}」 ${md(before.find(b => b.id === m.id).date)} → ${md(m.date)}`).join('\n')}${moved.length > 6 ? `\n· 외 ${moved.length - 6}곡` : ''}`)) return;
-  moved.forEach(m => tbChanged.set(m.id, m.date));
+  const moved = shiftChain(ev.date, typeOf(ev));
+  if (!confirm(`한 칸씩 밀까요?\n${moved.slice(0, 6).map(m => `· 「${m.title}」 ${md(events.find(b => b.id === m.id).date)} → ${md(m.date)}`).join('\n')}${moved.length > 6 ? `\n· 외 ${moved.length - 6}곡` : ''}`)) return;
+  tbMoveMany(moved, `${moved.length}곡을 한 칸씩 밀었습니다.`);
+}
+// 여러 곡의 날짜·구분을 한 번에 저장 (알림 없음, 되돌리기 = 원래 날짜로 다시 저장)
+function tbMoveMany(moved, msg) {
+  if (!moved.length) return;
+  const ids = new Set(moved.map(m => m.id)), before = events.filter(e => ids.has(e.id));
+  moved.forEach(m => { tbChanged.set(m.id, m.date); tbSaved.add(m.id); });
   mutate({ action: 'batch', token, saves: moved.map(m => ({ id: m.id, event: eventBody(m), base: m.updated })), deletes: [] },
     () => { events = sorted([...events.filter(e => !ids.has(e.id)), ...moved]); },
-    `${moved.length}곡을 한 칸씩 밀었습니다.`,
+    msg + ' (알림 안 보냄)',
     { label: '되돌리기', run: () => {
       const cur = Object.fromEntries(events.filter(e => ids.has(e.id)).map(e => [e.id, e.updated]));
       mutate({ action: 'batch', token, saves: before.map(b => ({ id: b.id, event: eventBody(b), base: cur[b.id] })), deletes: [] },
         () => { events = sorted([...events.filter(e => !ids.has(e.id)), ...before]); }, '되돌렸습니다.');
     } });
+}
+// 끌어 놓기: 빈 자리면 그 날로, 곡이 있는 자리면 사이의 곡들이 한 칸씩 밀림 (자리의 날짜·구분을 입음)
+function tbDrop(slots, from, to) {
+  const c = slots.map(s => s.ev);
+  if (from === to || !c[from]) return;
+  if (!c[to]) { c[to] = c[from]; c[from] = null; } else c.splice(to, 0, c.splice(from, 1)[0]);
+  const moved = slots.map((s, i) => c[i] && (c[i].date !== s.date || typeOf(c[i]) !== s.type) ? { ...c[i], date: s.date, type: s.type } : null).filter(Boolean);
+  tbMoveMany(moved, moved.length > 1 ? `「${slots[from].ev.title}」을(를) ${md(slots[to].date)}로 옮기고 ${moved.length - 1}곡을 밀었습니다.` : `「${slots[from].ev.title}」을(를) ${md(slots[to].date)}로 옮겼습니다.`);
+}
+// ⠿ 끌기: 6px 넘게 움직여야 끌기. 놓은 줄이 새 자리 (화면 끝에서는 자동 스크롤)
+function tbStartDrag(e, slots, from) {
+  if (e.button > 0) return;
+  e.preventDefault(); // 칸의 초점을 뺏지 않고, 손가락 끌기가 화면 스크롤이 되지 않게
+  const els = [...$('edTable').querySelectorAll('.tbrow[data-slot]')], me = els[from];
+  const spans = els.map(r => { const b = r.getBoundingClientRect(); return [b.top + scrollY, b.bottom + scrollY]; });
+  const sy = e.clientY + scrollY; // 페이지 기준 높이 (자동 스크롤 중에도 맞게)
+  let to = from, moving = false;
+  const move = ev => {
+    const y = ev.clientY + scrollY;
+    if (!moving) { if (Math.abs(y - sy) < 6) return; moving = true; me.classList.add('dragging'); }
+    me.style.transform = `translateY(${y - sy}px)`;
+    const i = spans.findIndex(([t, b]) => y >= t && y < b);
+    if (i >= 0 && i !== to) { els[to].classList.remove('over'); to = i; if (to !== from) els[to].classList.add('over'); }
+    if (ev.clientY < 70) scrollBy(0, -14); else if (ev.clientY > innerHeight - 70) scrollBy(0, 14);
+  };
+  const end = () => {
+    removeEventListener('pointermove', move); removeEventListener('pointerup', end); removeEventListener('pointercancel', end);
+    me.style.transform = ''; me.classList.remove('dragging'); els[to].classList.remove('over');
+    if (moving && to !== from) tbDrop(slots, from, to);
+  };
+  addEventListener('pointermove', move);
+  addEventListener('pointerup', end);
+  addEventListener('pointercancel', end);
 }
 // [+ 다른 날]: 그 날 빈 줄을 만들고 그 8주로 넘어가 제목 칸으로
 function tbAddDay() {
@@ -3226,184 +3134,15 @@ function tbAddDay() {
   renderTable(); tbFocus('d:' + d);
 }
 $('tbNotify').onclick = tbNotify;
-document.querySelector('.edview').onclick = e => {
-  const b = e.target.closest('button[data-v]');
-  if (!b || b.dataset.v === edView) return;
-  if (b.dataset.v === 'list' && tbEdits.size && !confirm('표에서 고친 내용이 아직 저장되지 않았습니다. 목록으로 가면 사라집니다. 갈까요?')) return;
-  if (b.dataset.v === 'table' && pending()) return flash('목록에서 옮긴 순서를 먼저 저장하거나 취소해 주세요.', true);
-  if (b.dataset.v === 'list') tbEdits.clear();
-  edView = b.dataset.v; lsSet(EDVIEW_KEY, edView);
-  if (edView === 'table') { $('edSearch').value = ''; edQuery = ''; }
-  renderEditor();
-};
-
 function renderEditor() {
-  if (!pending()) board = buildBoard(); // 옮긴 게 없으면 늘 최신 일정으로 다시 그림
-  const locked = pending(); // 옮긴 뒤 저장 전에는 수정·삭제·추가를 막음 (서로 꼬이지 않게)
   const pastCount = events.filter(e => e.date < TODAY).length;
   $('pastBtn').hidden = !pastCount || !!edQuery;
   $('pastBtn').textContent = showPast ? '지난 일정 숨기기' : `지난 일정 ${pastCount}건 보기`;
-  $('addBtn').disabled = $('bulkBtn').disabled = $('ytAddBtn').disabled = locked;
   renderRsvpAdmin();
   loadRsvpAdmin();
   renderEdNotes();
   $('edSearchClear').hidden = !edQuery;
-  const tableView = edView === 'table';
-  document.querySelectorAll('.edview button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === edView)));
-  $('edTable').hidden = !tableView; $('tbBar').hidden = !tableView || !tbChanged.size;
-  $('edList').hidden = $('edSearchSummary').hidden = tableView;
-  document.querySelector('#edBody .searchrow').hidden = tableView;
-  if (tableView) { $('pastBtn').hidden = $('reBar').hidden = $('dragTip').hidden = true; renderTable(); return; }
-
-  const changed = reChanged().length;
-  const picked = board.contents.filter(c => c && sel.has(c.srcId)).length;
-  $('reBar').hidden = !changed && !picked;
-  $('reSummary').replaceChildren(...[
-    // 왜 [수정]·[추가]가 흐리게 막혀 있는지 함께 알려 줌
-    changed && `날짜 ${changed}개 바뀜 · 저장 전에는 수정·추가 잠금 `,
-    picked > 0 && `${changed ? '· ' : ''}${picked}곡 선택됨 `,
-    picked > 0 && el('button', { type: 'button', class: 'linkbtn', onclick: () => { sel.clear(); renderEditor(); } }, '선택 해제'),
-  ].filter(Boolean));
-  $('reCancel').hidden = $('reSave').hidden = $('rePushRow').hidden = !changed;
-  $('reUp').hidden = $('reDown').hidden = !picked || !!edQuery;
-
-  // 검색 중: 지난 일정까지 모두에서 찾아 날짜순으로 (검색 결과는 옮기지 않음)
-  if (edQuery) {
-    const key = edQuery.toLowerCase();
-    const found = events.filter(e => [e.title, e.conductor, e.pianist].some(v => String(v || '').toLowerCase().includes(key)));
-    $('edSearchSummary').hidden = false;
-    $('edSearchSummary').textContent = `"${edQuery}" ${found.length}건 · 지난 일정 포함`;
-    $('edList').replaceChildren(...(found.length
-      ? withMonths(found.map(e => ({ date: e.date, ev: e })), it => staticRow(it.ev, locked))
-      : [el('p', { class: 'empty' }, `"${edQuery}"에 맞는 일정이 없습니다. 검색어를 바꾸거나 지워 보세요.`)]));
-    return;
-  }
-  $('edSearchSummary').hidden = true;
-
-  // 오늘 이후 일정은 위에 (날짜 자리 + 곡 카드), 지난 일정은 펼쳤을 때만 그 아래에 최근 것부터
-  const up = withMonths(board.slots.map((s, i) => ({ date: s.date, i })), it => slotRow(it.i, locked));
-  const past = showPast ? events.filter(e => e.date < TODAY).reverse() : [];
-  const men = events.filter(e => isMen(e) && e.date >= TODAY);
-  $('edList').replaceChildren(...up, ...(men.length ? [el('h2', { class: 'pasthead' }, `남성중창 ${men.length}곡`), ...men.map(e => staticRow(e, locked))] : []), ...(past.length ? [
-    el('h2', { class: 'pasthead', id: 'pastHead' }, `지난 일정 ${past.length}건 · 최근 것부터`),
-    ...withMonths(past.map(e => ({ date: e.date, ev: e })), it => staticRow(it.ev, locked)),
-  ] : []));
-}
-
-// from 자리의 곡을 to 자리로: 빈 자리면 그냥 옮기고, 곡이 있으면 사이의 곡들이 한 칸씩 밀림
-function moveContent(from, to) {
-  const c = board.contents;
-  if (from === to || !c[from]) return;
-  if (!c[to]) { c[to] = c[from]; c[from] = null; }
-  else c.splice(to, 0, c.splice(from, 1)[0]);
-  renderEditor();
-}
-
-// 고른 곡들을 한 덩어리로: 잡은 곡(grab)이 to 자리에 오도록 넣고, 나머지는 순서대로 채움
-function moveBlock(grab, to) {
-  const c = board.contents;
-  const idx = c.map((x, i) => x && sel.has(x.srcId) ? i : -1).filter(i => i >= 0);
-  if (idx.length < 2 || !idx.includes(grab)) return moveContent(grab, to);
-  const block = idx.map(i => c[i]);
-  const rest = c.filter((x, i) => !idx.includes(i));
-  const k = Math.max(0, Math.min(rest.length, to - idx.indexOf(grab)));
-  board.contents = [...rest.slice(0, k), ...block, ...rest.slice(k)];
-  renderEditor();
-}
-
-// 끌어서 옮기기 (마우스는 카드 어디든, 휴대폰은 ⠿를 잡고). 6px 넘게 움직여야 끌기, 아니면 누르기(고르기)
-function startDrag(e, from) {
-  if (e.button > 0 || e.target.closest('button:not(.handle)')) return; // ⠿는 버튼이지만 잡을 수 있어야 함
-  if (e.pointerType !== 'mouse' && !e.target.closest('.handle')) return; // 손가락은 ⠿에서만 (나머지는 화면 스크롤·고르기)
-  e.preventDefault();
-  const rows = [...$('edList').querySelectorAll('.reslot:not(.fixed)')]; // board.slots와 같은 순서
-  const grabbed = board.contents[from];
-  const together = sel.has(grabbed.srcId) && board.contents.filter(c => c && sel.has(c.srcId)).length > 1;
-  const cards = rows.filter((r, i) => i === from || (together && board.contents[i] && sel.has(board.contents[i].srcId)))
-    .map(r => r.querySelector('.recard'));
-  const startX = e.pageX, startY = e.pageY;
-  let to = from, moving = false;
-  const move = ev => {
-    if (!moving) {
-      if (Math.hypot(ev.pageX - startX, ev.pageY - startY) < 6) return;
-      moving = dragged = true;
-      cards.forEach(cd => cd.classList.add('dragging'));
-    }
-    cards.forEach(cd => { cd.style.transform = `translateY(${ev.pageY - startY}px)`; });
-    const i = rows.findIndex(r => { const b = r.getBoundingClientRect(); return ev.clientY >= b.top && ev.clientY < b.bottom; });
-    if (i >= 0 && i !== to) { rows[to].classList.remove('over'); to = i; if (to !== from) rows[to].classList.add('over'); }
-    if (ev.clientY < 70) scrollBy(0, -14); else if (ev.clientY > innerHeight - 70) scrollBy(0, 14); // 화면 끝에서는 자동 스크롤
-  };
-  const end = () => {
-    removeEventListener('pointermove', move);
-    removeEventListener('pointerup', end);
-    removeEventListener('pointercancel', end);
-    if (!moving) return; // 누르기만 했으면 클릭에서 고르기
-    setTimeout(() => { dragged = false; }, 0); // 손가락 끌기는 클릭이 안 생기므로 여기서 풀어 둠
-    if (!together) sel.clear(); // 안 고른 곡(또는 한 곡)을 끌면 고른 것은 풂
-    if (to === from) return renderEditor();
-    together ? moveBlock(from, to) : moveContent(from, to);
-  };
-  addEventListener('pointermove', move);
-  addEventListener('pointerup', end);
-  addEventListener('pointercancel', end);
-}
-
-function saveBoard() {
-  const { slots, contents } = board;
-  const saves = [], deletes = [], saved = [];
-  const moved = reChanged();
-  // 옮겨 놓은 사이 다른 기기에서 바뀐 내용을 옛 값으로 덮지 않게: 곡 내용은 지금 목록(events)의 최신 값에서 가져옴
-  const byId = Object.fromEntries(events.map(e => [e.id, e]));
-  const gone = moved.map(s => contents[slots.indexOf(s)]).find(c => c && !byId[c.srcId]);
-  const taken = moved.find(s => !s.id && events.some(e => e.date === s.date && typeOf(e) === s.type));
-  // 자리 주인 일정이 그사이 지워졌거나 날짜·구분이 바뀐 경우도 취소 (옛 날짜로 되돌리거나 되살리지 않게)
-  const changed = moved.find(s => s.id && (!byId[s.id] || byId[s.id].date !== s.date || typeOf(byId[s.id]) !== s.type));
-  if (changed) {
-    board = null;
-    sel.clear();
-    renderEditor();
-    return flash(`그사이 ${md(changed.date)} 일정이 바뀌어 옮긴 순서를 취소했습니다. 다시 옮겨 주세요.`, true);
-  }
-  if (gone || taken) {
-    board = null;
-    sel.clear();
-    renderEditor();
-    return flash(gone ? `그사이 지워진 곡(「${gone.title}」)이 있어 옮긴 순서를 취소했습니다. 다시 옮겨 주세요.`
-      : `그사이 ${md(taken.date)}에 새 곡이 들어와 옮긴 순서를 취소했습니다. 다시 옮겨 주세요.`, true);
-  }
-  moved.forEach(s => {
-    const c = contents[slots.indexOf(s)] && byId[contents[slots.indexOf(s)].srcId];
-    if (!c) { deletes.push({ id: s.id, base: byId[s.id]?.updated }); return; } // 곡이 빠져나간 자리는 지움 (그사이 남이 고쳤으면 서버가 거절)
-    const id = s.id || newId();
-    const event = { date: s.date, type: s.type, ...Object.fromEntries(CONTENT_KEYS.map(k => [k, c[k] ?? (k === 'parts' ? {} : ['scores', 'refs'].includes(k) ? [] : '')])) };
-    saves.push({ id, event, base: s.id ? byId[s.id].updated : undefined });
-    saved.push({ ...event, id });
-  });
-  const touched = new Set([...deletes.map(d => d.id), ...saved.map(x => x.id)]);
-  board = null;
-  sel.clear();
-  // 알림 건수 = 새로 저장되는 일정 줄 수 (빠지기만 한 자리는 세지 않음)
-  const notify = $('rePushChk').checked && saves.length ? { count: saves.length, desc: `${md(saves[0].event.date)} 순서 변경` } : null;
-  $('rePushChk').checked = false; pushHints();
-  mutate({ action: 'batch', token, saves, deletes, ...(notify && { notify }) },
-    () => { events = sorted([...events.filter(e => !touched.has(e.id)), ...saved]); },
-    '바꾼 순서를 저장했습니다.');
-}
-
-// 입력 여부를 작은 표시 5개로: [영상 4/6 · T·B 없음] [악보] [참고연주] [실황] [메모]
-// 칠해짐 = 입력됨, 노랑 = 일부만, 점선 = 비어 있음 (지휘·반주는 바로 위에 이름으로 보여 줌)
-function edTags(e) {
-  const tag = (label, state, tip) => el('span', { class: 'edtag' + (state === 'on' ? '' : ' ' + state), title: tip }, label);
-  const ps = partsOf(typeOf(e)), miss = ps.filter(p => !safeUrl(e.parts?.[p]));
-  const have = ps.length - miss.length;
-  const shortName = p => PART_SHORT[p] || p;
-  return el('div', { class: 'edtags' },
-    tag(`영상 ${have}/${ps.length}` + (have && miss.length ? ` · ${miss.map(shortName).join('·')} 없음` : ''),
-      !miss.length ? 'on' : have ? 'part' : 'off',
-      miss.length ? `비어 있는 영상: ${miss.join(', ')}` : '파트 영상 모두 입력됨'),
-    ...[['악보', e.scores?.length], ['참고연주', e.refs?.length], ['실황', liveUrl(e)], ['메모', e.note]]
-      .map(([label, on]) => tag(label, on ? 'on' : 'off', `${label} ${on ? '입력됨' : '비어 있음'}`)));
+  renderTable();
 }
 
 function removeEvent(e) {
@@ -4351,18 +4090,6 @@ $('logoutBtn').onclick = () => {
 $('addBtn').onclick = () => openForm(null);
 $('bulkBtn').onclick = openBulk;
 $('ytAddBtn').onclick = openYtAdd;
-$('reCancel').onclick = () => { board = null; sel.clear(); $('rePushChk').checked = false; pushHints(); renderEditor(); };
-$('reSave').onclick = saveBoard;
-// 고른 곡(여러 곡이면 한 덩어리)을 한 칸 위·아래로
-const moveSel = d => {
-  const idx = board.contents.map((c, i) => c && sel.has(c.srcId) ? i : -1).filter(i => i >= 0);
-  if (!idx.length) return;
-  const grab = d < 0 ? idx[0] : idx[idx.length - 1], to = grab + d;
-  if (to < 0 || to >= board.slots.length) return;
-  idx.length > 1 ? moveBlock(grab, to) : moveContent(grab, to);
-};
-$('reUp').onclick = () => moveSel(-1);
-$('reDown').onclick = () => moveSel(1);
 $('cancelBtn').onclick = $('cancelTop').onclick = () => askClose($('dlg'));
 $('pastBtn').onclick = () => {
   showPast = !showPast;
@@ -4970,7 +4697,7 @@ document.addEventListener('visibilitychange', clearBadge);
 clearBadge();
 
 /* ===== 알림 체크 옆 안내: 저장하면 언제 나가는지 (한국 시각 8~21시는 바로, 그 밖은 아침 8시) ===== */
-const PUSH_CHKS = ['pushChk', 'bulkPushChk', 'noticePushChk', 'rePushChk'];
+const PUSH_CHKS = ['pushChk', 'bulkPushChk', 'noticePushChk'];
 function pushHints() {
   const h = new Date(Date.now() + 9 * 36e5).getUTCHours(); // 기기 시간대와 상관없이 한국 시각 (UTC+9, 서머타임 없음)
   PUSH_CHKS.forEach(id => {
@@ -4998,7 +4725,7 @@ if ('serviceWorker' in navigator) {
   const hadController = !!navigator.serviceWorker.controller;
   const reloadWhenIdle = () => {
     // 입력 창이 열려 있거나 저장 중이면 끝날 때까지 기다림 (쓰던 내용이 날아가지 않게)
-    if (saving || pending() || tbEdits.size || document.querySelector('dialog[open]') || !$('player').hidden) return setTimeout(reloadWhenIdle, 3000);
+    if (saving || tbEdits.size || document.querySelector('dialog[open]') || !$('player').hidden) return setTimeout(reloadWhenIdle, 3000);
     location.reload();
   };
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController) reloadWhenIdle(); });
