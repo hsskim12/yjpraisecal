@@ -949,7 +949,7 @@
   .tbnav .btn { width: 44px; min-height: 44px; padding: 0; font-size: 18px; }
   .tbnav b { font-size: 17px; }
   .tbl { background: #fff; border-radius: 14px; padding: 4px 0; }
-  .tbrow { display: grid; grid-template-columns: 28px 120px minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) 96px 44px; gap: 8px; align-items: center; padding: 8px 14px; border-top: 1px solid var(--line); }
+  .tbrow { display: grid; grid-template-columns: 28px 150px minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) 96px 44px; gap: 8px; align-items: center; padding: 8px 14px; border-top: 1px solid var(--line); }
   .tbrow.tbhead { border-top: 0; color: var(--muted); font-size: 14px; font-weight: 600; padding-block: 10px 4px; }
   .tbrow.dirty { background: #fffdf0; }
   #ytAddRows { display: grid; gap: 12px; margin: 12px 0; }
@@ -965,8 +965,8 @@
   .ytswap { min-height: 40px; }
   .tbrow.empty { text-align: left; color: inherit; background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 8px 14px; } /* 빈 화면용 .empty(가운데·점선 상자)가 표 줄에 섞이지 않게 */
   .tbrow.empty input { border-style: dashed; background: transparent; }
-  .tbdate b { display: block; font-size: 16px; }
-  .tbdate small { display: inline-block; max-width: 100%; box-sizing: border-box; margin-top: 2px; padding: 1px 8px; border-radius: 10px; background: #fdecec; color: var(--red); font-size: 13px; min-width: 0; overflow-wrap: anywhere; } .tbdate small.special { background: var(--navy-soft); color: var(--navy); } /* 날짜 꼬리표 */
+  .tbdate b { display: block; font-size: 16px; } .tbdate b span { font-size: 13px; font-weight: 600; color: var(--muted); }
+  .tbdate small { display: inline-block; max-width: 100%; box-sizing: border-box; margin-top: 2px; padding: 1px 8px; border-radius: 10px; background: #fdecec; color: var(--red); font-size: 13px; min-width: 0; word-break: keep-all; overflow-wrap: anywhere; } .tbdate small.special { background: var(--navy-soft); color: var(--navy); } /* 날짜 꼬리표 */
   .tbrow input { width: 100%; box-sizing: border-box; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-size: 16px; color: var(--navy); background: #fff; }
   .tbrow input.dirty { border: 2px solid #d4a72c; }
   .tbvid { width: 100%; min-height: 40px; padding: 0 10px; border: 0; border-radius: 8px; background: none; box-shadow: inset 0 0 0 1px var(--line); color: var(--muted); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
@@ -2938,7 +2938,7 @@ function renderTable() {
             $('edTable').querySelector(`.tbhandle[data-hid="${CSS.escape(r.ev.id)}"]`)?.focus();
           } }, '⠿')),
       el('div', { class: 'tbdate', role: 'cell' },
-        el('b', {}, far && r.date.slice(0, 4) !== TODAY.slice(0, 4) ? `${r.date.slice(2, 4)}.${md(r.date)}` : md(r.date)), el('small', { class: r.type !== '주일 찬양' ? 'special' : null }, `${DOW[dowOf(r.date)]} · ${typeLabel(r.type)}${r.ev ? '' : ' · 빈 자리'}`),
+        el('b', {}, far && r.date.slice(0, 4) !== TODAY.slice(0, 4) ? `${r.date.slice(2, 4)}.${md(r.date)}` : md(r.date), el('span', {}, ` ${DOW[dowOf(r.date)]}`)), el('small', { class: r.type !== '주일 찬양' ? 'special' : null }, `${typeLabel(r.type)}${r.ev ? '' : ' · 빈 자리'}`),
         r.ev && tbSaved.has(r.ev.id) && el('span', { class: 'tbsaved' }, '저장됨 ✓')),
       el('div', { class: 'tbtitle', role: 'cell' }, input(r, 'title', '찬양 제목')),
       el('div', { class: 'tbcond', role: 'cell' }, input(r, 'conductor', '지휘', 'conductorList'), names(r, 'conductor')),
