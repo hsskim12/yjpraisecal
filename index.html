@@ -1008,7 +1008,7 @@
   .tbclose { width: 100%; margin-top: 8px; min-height: 44px; }
   .tbsec { padding: 18px 14px 6px; border-top: 1px solid var(--line); font-size: 16px; font-weight: 700; }
   /* B안: 편집 화면 = 왼쪽 남색 메뉴 + 표 (휴대폰은 위 가로 메뉴) */
-  body:has(#editorView:not([hidden])) main.wrap { max-width: 1240px; }
+  body:has(#editorView:not([hidden])) :is(main.wrap, .top .wrap) { max-width: 1240px; }
   .edgrid { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 12px; align-items: start; }
   #edNav { position: sticky; top: 12px; display: flex; flex-direction: column; gap: 4px; padding: 6px; border-radius: 14px; background: var(--dark); }
   #edBody { container: edbody / inline-size; }
