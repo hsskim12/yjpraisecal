@@ -670,10 +670,16 @@
   #topZone .heroskel { background: #fff; }
   .hero .rings { height: 20px; background: var(--navy); display: flex; justify-content: space-around; align-items: center; }
   .hero .rings i { width: 8px; height: 8px; border-radius: 50%; background: var(--bg); }
-  .leaf { padding: 30px 20px 18px; /* 큰 날짜가 위 고리 띠에 붙지 않게 (2026-10-19 사용자) */ display: grid; grid-template-columns: auto 1fr; column-gap: 16px; align-items: end; }
-  .leafnum { margin: 0; font-family: var(--serif); font-weight: 900; font-size: 112px; line-height: .85; color: var(--red); letter-spacing: -.04em; }
-  .leafmeta { margin: 0; padding-bottom: 6px; font-size: 15px; color: var(--muted); }
-  .leafmeta b { display: block; font-size: 18px; color: var(--ink); }
+  .leaf { padding: 30px 20px 18px; /* 큰 날짜가 위 고리 띠에 붙지 않게 (2026-10-19 사용자) */ display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; align-items: center; }
+  .leafnum { margin: 0; font-family: var(--serif); font-weight: 900; font-size: clamp(64px, 19vw, 104px); line-height: .85; color: var(--red); letter-spacing: -.04em; }
+  /* 날짜 옆에 첫 곡 제목·지휘·반주 (2026-12-16 사용자 선택 1안) */
+  .leafside { min-width: 0; border-left: 1px solid var(--line); padding-left: 14px; }
+  .leafmeta { margin: 0 0 4px; font-size: 15px; color: var(--muted); font-weight: 600; }
+  .leafmeta b { font-weight: inherit; }
+  #leafHead { border: 0; margin: 0; padding: 0; }
+  #hero .leafsong h2 { font-size: 23px; }
+  #leafHead .leafppl { margin: 4px 0 0; }
+  #heroCards > .leafsong:first-child { border: 0; margin-top: 16px; padding-top: 0; }
   .leaf > :is(#heroTbd, #heroCards, #shareMsg, #rsvp) { grid-column: 1 / -1; }
   #topZone .herotbd { margin: 12px 0 0; padding: 0; background: none; color: var(--muted); font-size: 15px; font-weight: 400; }
   .leafsong { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 12px; }
@@ -1110,7 +1116,7 @@
     <div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="leaf">
       <p class="leafnum" id="leafNum"></p>
-      <p class="leafmeta" id="leafMeta"></p>
+      <div class="leafside"><p class="leafmeta" id="leafMeta"></p><div class="leafsong" id="leafHead"></div></div>
       <p class="herotbd" id="heroTbd" hidden></p>
       <div id="heroCards"></div>
       <p class="sharemsg" id="shareMsg" role="status" hidden></p>
@@ -2656,13 +2662,15 @@ function renderPublic() {
   if (showHero) {
     const when = gap === 0 ? '오늘' : gap === 1 ? '내일' : `${gap}일 남음`;
     $('leafNum').textContent = +nextDate.slice(8, 10);
-    $('leafMeta').replaceChildren(el('b', {}, `${+nextDate.slice(5, 7)}월 · ${dowOf(nextDate) === 0 ? '주일' : DOW[dowOf(nextDate)] + '요일'}`), when);
+    $('leafMeta').replaceChildren(el('b', {}, `${+nextDate.slice(5, 7)}월 · ${dowOf(nextDate) === 0 ? '주일' : DOW[dowOf(nextDate)] + '요일'}`), ` · ${when}`);
     // 그 사이에 곡이 아직 없는 일정(집회 등)이 있으면 한 줄로 알려 줌
     $('heroTbd').hidden = !tbdFirst.length;
     const byType = new Map(); // 구분 → 날짜들 ('10/16(금)·10/17(토) 특별집회')
     tbdFirst.forEach(e => { const k = typeLabel(typeOf(e)), d = `${md(e.date)}(${DOW[dowOf(e.date)]})`; byType.set(k, [...new Set([...(byType.get(k) || []), d])]); });
     $('heroTbd').textContent = [...byType].map(([k, ds]) => `${ds.join('·')} ${k}`).join(', ') + (tbdFirst.length ? ' (곡 미정)' : '');
     $('heroCards').replaceChildren(...heroEvents.map(e => leafSong(e, heroEvents.length > 1)));
+    $('leafHead').replaceChildren();
+    for (const first = $('heroCards').firstElementChild; first?.firstElementChild?.matches('.leaftype, h2, .leafppl');) $('leafHead').append(first.firstElementChild);
     // [공유]는 마지막 곡 버튼 줄 끝에 (예전 '파트연습 공유하기' — 그날 곡 모두를 보냄)
     const share = shareBtn('이번 주 찬양', () => shareEvents(heroEvents)), lastSong = [...$('heroCards').querySelectorAll('.leafsong')].pop() || $('heroCards');
     const more = lastSong.querySelector('.leafchips.more'); // [공유]는 마지막 곡의 아래 작은 줄 끝에
