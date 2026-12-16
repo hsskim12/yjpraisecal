@@ -978,9 +978,13 @@
   #ytAddRows { display: grid; gap: 12px; margin: 12px 0; }
   .ytrow { display: grid; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
   .ythead { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; align-items: center; }
+  .ythead.novid { grid-template-columns: minmax(0, 1fr); }
+  .ytrow summary { min-height: 40px; display: list-item; align-content: center; font-weight: 600; cursor: pointer; }
+  .ytrow details .ytpart { margin-top: 8px; }
   .ythead img, .ytpart img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; background: var(--line); }
   .ytrow input:not([type="checkbox"]) { width: 100%; box-sizing: border-box; min-height: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-size: 16px; }
   .ytmeta { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+  .ytmeta .hint { grid-column: 1 / -1; } /* 긴 안내가 제목·날짜 칸을 좁히지 않게 */
   .ytpart { display: grid; grid-template-columns: 28px 64px minmax(0, 1fr) auto; gap: 8px; align-items: center; font-size: 14px; }
   .ytpart input[type="checkbox"] { width: 22px; height: 22px; }
   .ytpart small { display: block; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -1291,6 +1295,7 @@
         <button type="button" class="btn primary" id="ytAddBtn">유튜브 링크로 곡 넣기</button>
         <button type="button" class="btn" id="addBtn">+ 일정 추가</button>
         <button type="button" class="btn" id="bulkBtn">+ 집회 일정 추가</button>
+        <button type="button" class="btn" id="listAddBtn">집회 곡 목록 붙여넣기</button>
         <button type="button" class="btn" id="tbSaveBtn">저장</button>
       </div>
       <p class="edwarn" id="tbdWarn" hidden></p>
@@ -1441,9 +1446,13 @@
       <h2 id="ytAddTitle">유튜브 링크로 곡 넣기</h2>
       <div class="actions"><button type="button" class="btn" id="ytAddCancel">취소</button></div>
     </div>
-    <label class="field">곡마다 대표 영상 링크를 붙여 넣으세요 (여러 개 한꺼번에 가능)
+    <div class="tworow" id="ytListFields" hidden>
+      <label class="field">집회 이름<input id="ytAddType" maxlength="30" placeholder="예: 2027동계연합찬양" autocomplete="off"></label>
+      <label class="field">시작일<input type="date" id="ytAddStart"></label>
+    </div>
+    <label class="field"><span id="ytAddLabel"></span>
       <textarea id="ytAddLinks" rows="4" placeholder="https://youtu.be/…&#10;https://youtu.be/…" autocomplete="off"></textarea></label>
-    <p class="hint" id="ytAddMsg" role="status">영상 제목에서 찬양 제목을 읽고, 링크는 [듣기]에 넣습니다. 날짜는 곡이 없는 주일부터 차례로 정해 두니 필요하면 바꾸세요. 파트 영상은 찾아서 보여 드려요 — 아닌 것은 체크를 풀거나 [바꾸기].</p>
+    <p class="hint" id="ytAddMsg" role="status"></p>
     <div id="ytAddRows"></div>
     <p class="err" id="ytAddErr" role="alert" hidden></p>
     <div class="actions">
@@ -3947,8 +3956,18 @@ function songTitle(t) {
 }
 const YT_PARTS = PARTS.filter(p => p !== '전체'); // '전체'(듣기)는 붙인 링크
 let ytRows = [];
-function openYtAdd() {
+let ytList = false; // 집회 곡 목록 붙여넣기(한 줄에 한 곡)로 열었는지 — 창과 미리 보기를 같이 씀
+const ytWant = r => r.vid ? YT_PARTS : PARTS; // 붙인 링크가 있으면 '전체'는 그 링크
+function openYtAdd(list) {
+  ytList = list === true;
   ytRows = [];
+  $('ytListFields').hidden = !ytList;
+  $('ytAddType').value = ''; $('ytAddStart').value = nextMonday();
+  $('ytAddTitle').textContent = ytList ? '집회 곡 목록 붙여넣기' : '유튜브 링크로 곡 넣기';
+  $('ytAddLabel').textContent = ytList ? '곡 목록 (카톡에서 복사해 붙이기 · 한 줄에 한 곡)' : '곡마다 대표 영상 링크를 붙여 넣으세요 (여러 개 한꺼번에 가능)';
+  $('ytAddLinks').placeholder = ytList ? '1/1 일어나라 빛을 발하라\n기뻐하라 주 섬기는 자들' : 'https://youtu.be/…\nhttps://youtu.be/…';
+  $('ytAddMsg').textContent = ytList ? '날짜가 있는 줄은 그 날로, 없는 줄은 바로 앞 날짜 다음 날부터 하루씩 들어갑니다. 파트 영상은 찾아서 보여 드려요 — [영상]을 눌러 확인하고, 아닌 것은 체크를 풀거나 [바꾸기].'
+    : '영상 제목에서 찬양 제목을 읽고, 링크는 [듣기]에 넣습니다. 날짜는 곡이 없는 주일부터 차례로 정해 두니 필요하면 바꾸세요. 파트 영상은 찾아서 보여 드려요 — 아닌 것은 체크를 풀거나 [바꾸기].';
   $('ytAddLinks').value = '';
   $('ytAddErr').hidden = true;
   renderYtRows();
@@ -3959,7 +3978,43 @@ function openYtAdd() {
 function ytFreeSunday(skip) {
   for (let d = nextSunday(); ; d = dayKey(utc(d) + 7 * 864e5)) if (!skip.has(d) && !pubEvents().some(e => e.date === d)) return d;
 }
+// 곡 목록 글 → [{ line, date, title, vid }] : '1/5', '1월 5일(화)', '1. 5.', '2027-01-05' 뒤의 글이 제목. 연도가 없으면 시작일에 가장 가까운 해
+function parseSongList(text, start) {
+  const out = [], DAY = 864e5;
+  let next = start;
+  text.split('\n').forEach((raw, line) => {
+    let t = raw.trim().replace(/^[-•·*]\s*/, '').replace(/^\d{1,2}[.)]\s+(?!\d{1,2}\s*[.(])/, '');
+    const vid = ytIdOf(t);
+    t = t.replace(/https?:\/\/\S+/g, ' ').trim();
+    const m = /^(?:(20\d\d)\s*[.\-/년]\s*)?(\d{1,2})\s*[./\-월]\s*(\d{1,2})(?:일|\.)?(?=$|[\s(（:：,–-])\s*(?:[(（]\s*[월화수목금토일주](?:요일|일)?\s*[)）])?[\s:：,–-]*(.*)$/.exec(t);
+    let date = next;
+    if (m) {
+      const y0 = +(start || TODAY).slice(0, 4);
+      date = (m[1] ? [+m[1]] : [y0, y0 + 1, y0 - 1]).map(y => `${y}-${pad(+m[2])}-${pad(+m[3])}`)
+        .filter(k => { const d = new Date(k + 'T00:00:00Z'); return !isNaN(d) && d.toISOString().slice(0, 10) === k; })
+        .sort((a, b) => Math.abs(utc(a) - utc(start || TODAY)) - Math.abs(utc(b) - utc(start || TODAY)))[0] || '';
+      if (date) { t = m[4].trim(); next = date; } // 없는 날짜(2/30)는 줄을 그대로 두고 날짜를 비워 확인하게 함
+    }
+    if (!t && !vid) return; // 빈 줄·날짜만 있는 줄 (그 날짜는 다음 곡에)
+    out.push({ line, date, title: t, vid });
+    if (date) next = dayKey(utc(date) + DAY);
+  });
+  return out;
+}
+function readSongList() {
+  const keep = new Map(ytRows.map(r => [r.key, r])), seen = {};
+  ytRows = parseSongList($('ytAddLinks').value, $('ytAddStart').value).map(x => {
+    const k = x.vid || x.title, key = `${k}|${seen[k] = (seen[k] || 0) + 1}`;
+    const r = keep.get(key) || { id: newId(), key, vid: x.vid, title: x.title, cands: {}, pick: {}, on: {}, busy: true };
+    r.line = x.line;
+    if (!r.dated) r.date = x.date; // 미리 보기에서 직접 고친 날짜는 그대로
+    return r;
+  });
+  renderYtRows();
+  ytFillNext();
+}
 function readYtLinks() {
+  if (ytList) return readSongList();
   const ids = [...new Set($('ytAddLinks').value.split(/\s+/).map(ytIdOf).filter(Boolean))];
   const keep = new Map(ytRows.map(r => [r.vid, r]));
   ytRows = ids.map(vid => keep.get(vid) || { id: newId(), vid, title: '', date: '', cands: {}, pick: {}, on: {}, busy: true });
@@ -3974,17 +4029,18 @@ async function ytFillNext() {
   ytFillNext.on = true;
   try {
     for (let r; (r = ytRows.find(x => x.busy));) {
-      try {
+      if (!r.title) try {
         const o = await (await fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://youtu.be/' + r.vid), { signal: AbortSignal.timeout(8000) })).json();
         if (!r.title) r.title = songTitle(o.title);
       } catch { r.err = '제목을 읽지 못했어요 — 직접 적어 주세요.'; }
       if (r.title) {
-        const prev = events.filter(e => normTitle(e.title) === normTitle(r.title) && YT_PARTS.some(p => safeUrl(e.parts?.[p])))
+        const want = ytWant(r);
+        const prev = events.filter(e => normTitle(e.title) === normTitle(r.title) && want.some(p => safeUrl(e.parts?.[p])))
           .sort((a, b) => b.date.localeCompare(a.date))[0];
-        if (prev) YT_PARTS.forEach(p => { const u = safeUrl(prev.parts?.[p]); if (u) r.cands[p] = [{ url: u, id: ytIdOf(u), label: `${md(prev.date)}에 부른 링크` }]; });
+        if (prev) want.forEach(p => { const u = safeUrl(prev.parts?.[p]); if (u) r.cands[p] = [{ url: u, id: ytIdOf(u), label: `${md(prev.date)}에 부른 링크` }]; });
         else {
-          const c = await ytCands(r.title, YT_PARTS, PARTS).catch(() => ({}));
-          YT_PARTS.forEach(p => { if (c[p]?.length) r.cands[p] = c[p].slice(0, 5).map(x => ({ url: `https://youtu.be/${x.id}`, id: x.id, label: decodeHtml(x.title) })); });
+          const c = await ytCands(r.title, want, PARTS).catch(() => ({}));
+          want.forEach(p => { if (c[p]?.length) r.cands[p] = c[p].slice(0, 5).map(x => ({ url: `https://youtu.be/${x.id}`, id: x.id, label: decodeHtml(x.title) })); });
         }
         Object.keys(r.cands).forEach(p => { r.pick[p] = 0; r.on[p] = true; });
       }
@@ -4001,7 +4057,7 @@ function renderYtRows() {
 function renderYtRow(r) {
   const same = pubEvents().some(e => e.date === r.date);
   const parts = r.busy ? [el('p', { class: 'hint' }, '제목을 읽고 파트 영상을 찾는 중…')]
-    : YT_PARTS.map(p => {
+    : ytWant(r).map(p => {
       const list = r.cands[p], c = list?.[r.pick[p]];
       if (!c) return el('div', { class: 'ytpart', 'data-p': p }, el('span'), el('span'), el('span', {}, el('b', {}, p), el('small', {}, '못 찾음 — 저장 뒤 [자세히]에서 넣을 수 있어요')), el('span'));
       return el('div', { class: 'ytpart' + (r.on[p] ? '' : ' off'), 'data-p': p },
@@ -4012,30 +4068,33 @@ function renderYtRow(r) {
           `바꾸기 ${r.pick[p] + 1}/${list.length}`) : el('span'));
     });
   r.box.replaceChildren(
-    el('div', { class: 'ythead' },
-      el('img', { src: `https://i.ytimg.com/vi/${r.vid}/mqdefault.jpg`, alt: '' }),
+    el('div', { class: 'ythead' + (r.vid ? '' : ' novid') },
+      r.vid && el('img', { src: `https://i.ytimg.com/vi/${r.vid}/mqdefault.jpg`, alt: '' }),
       el('div', { class: 'ytmeta' },
         el('input', { value: r.title, 'data-f': 'title', maxlength: 100, placeholder: '찬양 제목', 'aria-label': '찬양 제목', oninput: e => { r.title = e.target.value; } }),
         el('button', { type: 'button', class: 'btn', 'aria-label': '이 곡 빼기', onclick: () => {
-          $('ytAddLinks').value = $('ytAddLinks').value.split('\n').filter(l => ytIdOf(l) !== r.vid).join('\n'); readYtLinks(); } }, '빼기'),
-        el('input', { type: 'date', value: r.date, 'aria-label': '날짜', oninput: e => { r.date = e.target.value; renderYtRow(r); } }),
+          if (ytList) ytRows.forEach(x => { x.dated = true; }); // 한 곡을 빼도 나머지 날짜는 그대로
+          $('ytAddLinks').value = $('ytAddLinks').value.split('\n').filter((l, i) => ytList ? i !== r.line : ytIdOf(l) !== r.vid).join('\n'); readYtLinks(); } }, '빼기'),
+        el('input', { type: 'date', value: r.date, 'aria-label': '날짜', oninput: e => { r.date = e.target.value; r.dated = true; renderYtRow(r); } }),
         el('span', { class: 'hint' }, r.date ? `${DOW[dowOf(r.date)]}요일${same ? ' · 그날 곡이 있어 함께 들어감' : ''}` : ''))),
     r.err ? el('p', { class: 'err' }, r.err) : '',
-    ...parts);
+    ...(ytList && !r.busy ? [el('details', { open: r.open, ontoggle: e => { r.open = e.target.open; } },
+      el('summary', {}, `영상 ${ytWant(r).filter(p => r.on[p]).length + (r.vid ? 1 : 0)}/${PARTS.length}`), ...parts)] : parts));
   $('ytAddSave').disabled = !ytRows.length || ytRows.some(x => x.busy);
 }
 $('ytAddLinks').addEventListener('input', () => { clearTimeout(readYtLinks.t); readYtLinks.t = setTimeout(readYtLinks, 300); });
+$('ytAddStart').onchange = readYtLinks;
 $('ytAddForm').addEventListener('submit', e => {
   e.preventDefault();
   clearTimeout(readYtLinks.t);
   const bad = ytRows.filter(r => !r.title.trim() || !/^\d{4}-\d{2}-\d{2}$/.test(r.date) || farYear(r.date));
   if (!ytRows.length || bad.length) {
-    $('ytAddErr').textContent = ytRows.length ? '제목과 날짜를 확인해 주세요 (날짜는 올해 앞뒤 2년 안).' : '유튜브 링크를 붙여 넣어 주세요.';
+    $('ytAddErr').textContent = ytRows.length ? '제목과 날짜를 확인해 주세요 (날짜는 올해 앞뒤 2년 안).' : ytList ? '곡 목록을 붙여 넣어 주세요.' : '유튜브 링크를 붙여 넣어 주세요.';
     $('ytAddErr').hidden = false;
     return;
   }
-  const saves = ytRows.map(r => ({ id: r.id, event: { date: r.date, type: '주일 찬양', title: r.title.trim(), conductor: '', pianist: '', scores: [], refs: [], note: '', live: '',
-    parts: { 전체: `https://youtu.be/${r.vid}`, ...Object.fromEntries(YT_PARTS.filter(p => r.on[p] && r.cands[p]).map(p => [p, r.cands[p][r.pick[p]].url])) } } }));
+  const saves = ytRows.map(r => ({ id: r.id, event: { date: r.date, type: ytList ? $('ytAddType').value.trim() || ASSEMBLY_TYPES[0] : '주일 찬양', title: r.title.trim(), conductor: '', pianist: '', scores: [], refs: [], note: '', live: '',
+    parts: { ...(r.vid && { 전체: `https://youtu.be/${r.vid}` }), ...Object.fromEntries(ytWant(r).filter(p => r.on[p] && r.cands[p]).map(p => [p, r.cands[p][r.pick[p]].url])) } } }));
   const saved = saves.map(x => ({ ...x.event, id: x.id })), ids = new Set(saves.map(x => x.id));
   closeDlg($('ytAddDlg'));
   mutate({ action: 'batch', token, saves, deletes: [] },
@@ -4303,7 +4362,8 @@ $('logoutBtn').onclick = () => {
 };
 $('addBtn').onclick = () => openForm(null);
 $('bulkBtn').onclick = openBulk;
-$('ytAddBtn').onclick = openYtAdd;
+$('ytAddBtn').onclick = () => openYtAdd();
+$('listAddBtn').onclick = () => openYtAdd(true);
 $('cancelBtn').onclick = $('cancelTop').onclick = () => askClose($('dlg'));
 $('edNav').querySelectorAll('[data-pane]').forEach(b => b.onclick = () => {
   edPane = b.dataset.pane;
