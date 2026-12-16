@@ -3443,7 +3443,12 @@ const hasWord = (t, p) => PART_WORDS[p].some(w => t.includes(w));
 const fitsPart = (t, p, ps = PARTS) => hasWord(t, p) && ps.every(o => o === p || o === '전체' || !hasWord(t, o));
 const autoMsg = t => { $('autoMsg').textContent = t; };
 
-function autoFillParts() { return fillParts(form.title.value.trim(), p => form['part-' + p], $('autoBtn'), autoMsg, partsOf(form.type.value)).then(partChips); }
+function autoFillParts() { return fillParts(form.title.value.trim(), p => form['part-' + p], $('autoBtn'), autoMsg, partsOf(form.type.value)).then(() => {
+  partChips();
+  if (!$('partFields').querySelector('input.autofilled')) return;
+  $('partRows').open = true; // 찾은 영상 썸네일을 한 번 더 누르지 않고 바로 확인
+  $('partRows').scrollIntoView({ block: 'nearest' });
+}); }
 
 // title 곡의 파트 영상을 찾아 비어 있는 칸에 넣음 (본문 창과 집회 창이 함께 씀)
 // 파트마다 유튜브 후보 (가장 많은 파트가 나온 한 채널 것을 앞에) — { 파트: [영상…] }
